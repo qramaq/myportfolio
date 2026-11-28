@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quinasa Rama Herlanlam — Strategic & Operational Thinker + Data Analyst</title>
+
+  <!-- Google Fonts: Space Grotesk (Display), Plus Jakarta Sans (Body), JetBrains Mono (Metrics) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            ink: '#121212',
+            paper: '#FBFBF9',
+            limePop: '#D9F99D',
+            amberPop: '#FEF3C7',
+            mintPop: '#CCFBF1',
+            lavenderPop: '#EDE9FE',
+            skyPop: '#E0F2FE',
+            coralPop: '#FFE4E6',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Neo-Brutalist Editorial Design System */
+    :root {
+      --ink: #121212;
+      --paper: #FBFBF9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Subtle Editorial Dot Grid Background */
+    .bg-dot-grid {
+      background-image: radial-gradient(#12121222 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+    }
+
+    /* Neo-Brutalist Borders & Hard Offset Shadows */
+    .nb-card {
+      border: 2px solid #121212;
+      box-shadow: 5px 5px 0px #121212;
+    }
+
+    .nb-card-sm {
+      border: 2px solid #121212;
+      box-shadow: 3px 3px 0px #121212;
+    }
+
+    .nb-btn {
+      border: 2px solid #121212;
+      box-shadow: 3px 3px 0px #121212;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .nb-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #121212;
+    }
+
+    .nb-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #121212;
+    }
+
+    .nb-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: 1px 1px 0px #121212;
+    }
+
+    /* Photo & Screenshot Placeholder Slot */
+    .media-slot {
+      border: 1.5px dashed #121212;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .media-slot:hover {
+      border-style: solid;
+      transform: translate(-1px, -1px);
+      box-shadow: 2px 2px 0px #121212;
+    }
+
+    /* Slide Entrance Animation */
+    @keyframes slideReveal {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.992);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-slide-in {
+      animation: slideReveal 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom Scrollbar for inner card fallback on ultra-compact windows */
+    .thin-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: #12121244;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink bg-dot-grid h-screen h-dvh overflow-hidden flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- PERSISTENT TOP HEADER (COMPACT FOR 100dvh ZERO-SCROLL FIT)            -->
+  <!-- ===================================================================== -->
+  <header id="app-header" class="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b-2 border-ink shrink-0">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="goToSlide(0)" class="flex items-center gap-2 text-left group focus:outline-none" title="Quinasa Rama Herlanlam">
+          <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-ink text-limePop font-display font-bold text-xs sm:text-sm flex items-center justify-center border-2 border-ink group-hover:bg-limePop group-hover:text-ink transition-colors">
+            QR
+          </span>
+          <div class="leading-tight">
+            <span class="font-display font-bold text-sm sm:text-base tracking-tight block">qrama-portofolio</span>
+            <span id="header-mode-subtitle" class="font-mono text-[10px] uppercase tracking-wider text-neutral-600 block">
+              WRAPPED EDITION '26
+            </span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Right Controls: Language Switcher + Mode Toggle -->
+      <div class="flex items-center gap-2">
+        <!-- Bilingual Switcher (ID | EN) -->
+        <div class="inline-flex rounded-lg border-2 border-ink overflow-hidden bg-white shadow-[2px_2px_0px_#121212]" role="group" aria-label="Language Switcher">
+          <button id="btn-lang-id" onclick="setLanguage('id')" class="px-2.5 py-1 text-xs font-mono font-bold transition-colors bg-ink text-white">
+            ID
+          </button>
+          <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 text-xs font-mono font-bold transition-colors bg-white text-ink hover:bg-neutral-100">
+            EN
+          </button>
+        </div>
+
+        <!-- View Mode Switcher: Guided Wrapped <-> Full Portfolio -->
+        <button id="btn-toggle-view" onclick="toggleViewMode()" class="nb-btn px-3 py-1 rounded-lg bg-limePop text-ink font-display font-bold text-xs sm:text-sm flex items-center gap-1.5">
+          <span id="btn-toggle-view-icon">⊞</span>
+          <span id="btn-toggle-view-text">Full Web</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 7-Segment Story Progress Bar (Visible in Guided Wrapped Mode) -->
+    <div id="wrapped-progress-wrapper" class="max-w-4xl mx-auto px-3 sm:px-6 pb-2 pt-0">
+      <div class="flex items-center gap-2">
+        <div id="story-progress-segments" class="grid grid-cols-7 gap-1.5 flex-1" role="tablist" aria-label="Wrapped Slides">
+          <!-- Segments injected via JS -->
+        </div>
+        <span id="slide-counter-badge" class="font-mono text-xs font-bold bg-white border-2 border-ink px-2 py-0.5 rounded-md shrink-0">
+          01/07
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MODE 1: 7-SCREEN GUIDED WRAPPED EXPERIENCE (ZERO-SCROLL 100dvh FIT)   -->
+  <!-- ===================================================================== -->
+  <main id="guided-mode-container" class="flex-1 min-h-0 flex flex-col justify-between max-w-5xl w-full mx-auto px-3 sm:px-6 py-2">
+    <!-- Swipeable Story Card Stage with Desktop Flanking Side Controls -->
+    <div id="swipe-stage" class="flex-1 min-h-0 flex items-center justify-center gap-3">
+      <!-- Desktop Flanking Left Button (Back) -->
+      <button
+        id="btn-side-prev"
+        onclick="prevSlide()"
+        aria-label="Previous Slide"
+        class="hidden md:flex nb-btn shrink-0 w-11 h-28 rounded-xl bg-white text-ink flex-col items-center justify-center gap-1"
+      >
+        <span class="text-base font-bold leading-none">←</span>
+        <span class="font-mono text-[10px] font-bold uppercase tracking-wider" data-i18n="navBack">Back</span>
+      </button>
+
+      <!-- Active Slide Card Container -->
+      <div id="slide-card-container" class="flex-1 min-w-0 max-h-full overflow-y-auto thin-scroll p-0.5">
+        <!-- Active Slide Rendered Here -->
+      </div>
+
+      <!-- Desktop Flanking Right Button (Next) -->
+      <button
+        id="btn-side-next"
+        onclick="nextSlide()"
+        aria-label="Next Slide"
+        class="hidden md:flex nb-btn shrink-0 w-11 h-28 rounded-xl bg-ink text-limePop flex-col items-center justify-center gap-1"
+      >
+        <span id="btn-side-next-arrow" class="text-base font-bold leading-none">→</span>
+        <span id="btn-side-next-label" class="font-mono text-[10px] font-bold uppercase tracking-wider" data-i18n="navNext">Next</span>
+      </button>
+    </div>
+
+    <!-- Unified Single-Row Bottom Accessibility & Navigation Dock -->
+    <div class="mt-2 pt-2 border-t-2 border-ink/15 flex items-center justify-between gap-2 shrink-0">
+      <!-- Left: Persistent Quick-Action Bar (CV, WhatsApp, Email) on One Line -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="openCvModal()" class="nb-btn px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-white hover:bg-limePop text-ink font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+          <!-- Download Icon SVG -->
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+          <span data-i18n="quickCv">Download CV</span>
+        </button>
+
+        <a id="quick-wa-link" href="https://wa.me/6285163213875" target="_blank" rel="noopener noreferrer" class="nb-btn px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#DCFCE7] hover:bg-[#BBF7D0] text-ink font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+          <!-- Chat SVG -->
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+
+        <button onclick="copyEmailAction()" class="nb-btn px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-white hover:bg-skyPop text-ink font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5" title="quinasarama@gmail.com">
+          <!-- Mail SVG -->
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span>Email</span>
+        </button>
+      </div>
+
+      <!-- Right: 1-Way Guided Step Controls (Back / Next) + Desktop Keyboard Hint -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <span class="hidden lg:inline-flex items-center font-mono text-[11px] text-neutral-500 mr-1" data-i18n="navHintCompact">
+          ← / →
+        </span>
+        <button id="btn-prev-slide" onclick="prevSlide()" class="nb-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-white text-ink font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-1">
+          <span>←</span>
+          <span data-i18n="navBack">Back</span>
+        </button>
+        <button id="btn-next-slide" onclick="nextSlide()" class="nb-btn px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-ink text-limePop font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-1">
+          <span id="btn-next-label" data-i18n="navNext">Next</span>
+          <span id="btn-next-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODE 2: COMPLETE SCROLLABLE FULL PORTFOLIO VIEW                       -->
+  <!-- ===================================================================== -->
+  <section id="full-portfolio-container" class="hidden flex-1">
+    <!-- Full Portfolio Content Injected via JS for Seamless Bilingual Sync -->
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: DOWNLOAD CV (INDONESIA & ENGLISH PDF OPTIONS)                -->
+  <!-- ===================================================================== -->
+  <div id="cv-modal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeCvModalOnBackdrop(event)">
+    <div class="nb-card bg-paper rounded-2xl max-w-md w-full p-5 sm:p-6 animate-slide-in" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase px-2 py-0.5 rounded bg-limePop border border-ink">Download My CV</span>
+          <h3 id="cv-modal-title" class="font-display font-bold text-xl mt-2" data-i18n="cvModalTitle">Unduh Curriculum Vitae</h3>
+        </div>
+        <button onclick="closeCvModal()" class="nb-btn w-8 h-8 rounded-lg bg-white font-display font-bold text-sm flex items-center justify-center" aria-label="Close">
+          ✕
+        </button>
+      </div>
+
+      <p class="text-sm text-neutral-700 mb-4" data-i18n="cvModalDesc">
+        Pilih versi bahasa yang sesuai dengan kebutuhan rekrutmen Anda:
+      </p>
+
+      <div class="space-y-3">
+        <!-- Indonesian CV -->
+        <a href="./assets/CV - Quinasa Rama - Indonesia.pdf" download="CV - Quinasa Rama - Indonesia.pdf" onclick="notifyDownload('CV - Quinasa Rama - Indonesia.pdf')" class="nb-btn block w-full p-3.5 rounded-xl bg-amberPop hover:bg-limePop transition-colors">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="font-display font-bold text-base">CV — Bahasa Indonesia (PDF)</div>
+            </div>
+            <span class="font-mono text-xs font-bold bg-ink text-white px-2.5 py-1 rounded-lg">ID ↓</span>
+          </div>
+        </a>
+
+        <!-- English CV -->
+        <a href="./assets/CV - Quinasa Rama - English.pdf" download="CV - Quinasa Rama - English.pdf" onclick="notifyDownload('CV - Quinasa Rama - English.pdf')" class="nb-btn block w-full p-3.5 rounded-xl bg-skyPop hover:bg-limePop transition-colors">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="font-display font-bold text-base">CV — English Version (PDF)</div>
+            </div>
+            <span class="font-mono text-xs font-bold bg-ink text-white px-2.5 py-1 rounded-lg">EN ↓</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-ink/15 flex items-center justify-between text-xs text-neutral-600">
+        <span>quinasarama@gmail.com</span>
+        <button onclick="copyEmailAction()" class="font-mono font-bold underline hover:text-ink" data-i18n="copyEmailInline">Salin Email</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: DOCUMENTATION & PROJECT SCREENSHOT LIGHTBOX                  -->
+  <!-- ===================================================================== -->
+  <div id="media-lightbox" class="hidden fixed inset-0 z-50 bg-ink/75 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeMediaLightboxOnBackdrop(event)">
+    <div class="nb-card bg-paper rounded-2xl max-w-3xl w-full p-4 sm:p-6 animate-slide-in" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <div>
+          <span id="lightbox-category" class="font-mono text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-limePop border border-ink">GALLERY</span>
+          <h3 id="lightbox-title" class="font-display font-bold text-base sm:text-lg mt-1">Accelist1.jpg</h3>
+        </div>
+        <button onclick="closeMediaLightbox()" class="nb-btn w-8 h-8 rounded-lg bg-white font-display font-bold text-sm flex items-center justify-center" aria-label="Close Lightbox">
+          ✕
+        </button>
+      </div>
+
+      <!-- Preview Canvas -->
+      <div class="relative bg-white border-2 border-ink rounded-xl overflow-hidden min-h-[240px] sm:min-h-[340px] flex items-center justify-center p-3">
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          class="max-h-[60vh] w-auto object-contain rounded-lg"
+          onload="this.classList.remove('hidden'); document.getElementById('lightbox-empty-state').classList.add('hidden');"
+          onerror="this.classList.add('hidden'); document.getElementById('lightbox-empty-state').classList.remove('hidden');"
+        />
+        <div id="lightbox-empty-state" class="hidden text-center p-6 max-w-md">
+          <div class="w-12 h-12 rounded-xl bg-amberPop border-2 border-ink mx-auto mb-3 flex items-center justify-center font-mono font-bold text-lg">
+            IMG
+          </div>
+          <p class="font-display font-bold text-base text-ink mb-1" id="lightbox-placeholder-name">./assets/Accelist1.jpg</p>
+          <p class="text-xs text-neutral-600 leading-relaxed" id="lightbox-placeholder-help">
+            Simpan file gambar dengan nama di atas ke dalam folder <code>assets/</code> agar otomatis tampil di sini.
+          </p>
+        </div>
+      </div>
+
+      <!-- Lightbox Footer Navigation -->
+      <div class="mt-3 pt-2.5 border-t border-ink/15 flex items-center justify-between gap-2">
+        <span id="lightbox-counter" class="font-mono text-xs font-bold text-neutral-700">Slot 1 / 2</span>
+        <div class="flex items-center gap-2">
+          <button onclick="stepMediaLightbox(-1)" class="nb-btn px-3 py-1.5 rounded-lg bg-white text-ink font-mono text-xs font-bold">
+            ← Prev
+          </button>
+          <button onclick="stepMediaLightbox(1)" class="nb-btn px-3 py-1.5 rounded-lg bg-ink text-limePop font-mono text-xs font-bold">
+            Next →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION (CLIPBOARD & FEEDBACK)                             -->
+  <!-- ===================================================================== -->
+  <div id="toast-banner" class="fixed top-20 right-4 z-50 hidden max-w-sm">
+    <div class="nb-card-sm bg-ink text-white px-4 py-3 rounded-xl flex items-center gap-3 text-xs sm:text-sm">
+      <span class="w-2.5 h-2.5 rounded-full bg-limePop shrink-0"></span>
+      <span id="toast-message" class="font-medium"></span>
+      <a id="toast-mailto" href="mailto:quinasarama@gmail.com" class="hidden font-mono text-xs font-bold text-limePop underline shrink-0">Mailto ↗</a>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & BILINGUAL CONTENT STORE                           -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. STATE MANAGEMENT
+    // -----------------------------------------------------------------------
+    const state = {
+      lang: 'id',             // 'id' | 'en'
+      viewMode: 'wrapped',    // 'wrapped' | 'full'
+      currentSlide: 0,        // 0 to 6 (7 slides total)
+      activeShowcaseProject: 0,  // 0 to 4 (5 showcase projects)
+      lightbox: {
+        groupKey: 'accelist',
+        index: 0
+      }
+    };
+
+    const TOTAL_SLIDES = 7;
+
+    // -----------------------------------------------------------------------
+    // 2. MEDIA PLACEHOLDER REGISTRY (./assets/...)
+    // -----------------------------------------------------------------------
+    const MEDIA_GALLERIES = {
+      accelist: {
+        titleId: "Dokumentasi Kerja — PT Accelist Lentera Indonesia",
+        titleEn: "Work Documentation — PT Accelist Lentera Indonesia",
+        files: [
+          "Accelist1.jpg",
+          "Accelist2.jpg"
+        ]
+      },
+      mrt: {
+        titleId: "Dokumentasi Magang — PT MRT Jakarta (Perseroda)",
+        titleEn: "Internship Documentation — PT MRT Jakarta (Perseroda)",
+        files: [
+          "MRT1.jpeg",
+          "MRT2.jpeg",
+          "MRT3.jpg",
+          "MRT4.jpg"
+        ]
+      },
+      pkm: {
+        titleId: "Dokumentasi PKM-KC & Sertifikat — Universitas Negeri Jakarta",
+        titleEn: "PKM-KC & Certificates Documentation — Universitas Negeri Jakarta",
+        files: [
+          "PKM1.jpg",
+          "PKM2.jpg",
+          "PKM3.png",
+          "PKM4.png",
+          "PKM5.png"
+        ]
+      },
+      projectA: {
+        titleId: "Screenshot 01. Sales & Incentive Dashboard",
+        titleEn: "Screenshots 01. Sales & Incentive Dashboard",
+        files: [
+          "ProjectA1.png",
+          "ProjectA2.png",
+          "ProjectA3.png"
+        ]
+      },
+      projectB: {
+        titleId: "Screenshot 02. PM & RAIDD Log",
+        titleEn: "Screenshots 02. PM & RAIDD Log",
+        files: [
+          "ProjectB1.png",
+          "ProjectB2.png",
+          "ProjectB3.png",
+          "ProjectB4.png",
+          "ProjectB5.png"
+        ]
+      },
+      projectC: {
+        titleId: "Screenshot 03. Timeline & Kanban",
+        titleEn: "Screenshots 03. Timeline & Kanban",
+        files: [
+          "ProjectC1.png",
+          "ProjectC2.png",
+          "ProjectC3.png",
+          "ProjectC4.png",
+          "ProjectC5.png"
+        ]
+      },
+      projectD: {
+        titleId: "Screenshot 04. Sales Pipeline CRM",
+        titleEn: "Screenshots 04. Sales Pipeline CRM",
+        files: [
+          "ProjectD1.png",
+          "ProjectD2.png",
+          "ProjectD3.png",
+          "ProjectD4.png",
+          "ProjectD5.png"
+        ]
+      },
+      projectE: {
+        titleId: "Screenshot 05. Enterprise SQL Data Warehouse",
+        titleEn: "Screenshots 05. Enterprise SQL Data Warehouse",
+        files: [
+          "DW1.png",
+          "DW2.png",
+          "DW3.png",
+          "DW4.png",
+          "DW5.png",
+          "DW6.png"
+        ]
+      }
+    };
+
+    // Helper: Render Adaptive Photo / Screenshot Placeholder Strip
+    function renderMediaPlaceholderStrip(groupKey, options = {}) {
+      const { compact = false, customTitle = null } = options;
+      const gallery = MEDIA_GALLERIES[groupKey];
+      if (!gallery) return '';
+
+      const isId = state.lang === 'id';
+      const count = gallery.files.length;
+      const heading = customTitle || (isId ? gallery.titleId : gallery.titleEn);
+      const slotHeight = compact ? 'h-12 sm:h-14' : 'h-20 sm:h-24';
+      const wrapperPad = compact ? 'p-2 mt-2.5' : 'p-3 mt-3.5';
+
+      // Match grid columns dynamically to exact photo count (2, 3, 4, 5, or 6)
+      let gridColsClass = 'grid-cols-5';
+      if (count === 2) gridColsClass = 'grid-cols-2';
+      else if (count === 3) gridColsClass = 'grid-cols-3';
+      else if (count === 4) gridColsClass = 'grid-cols-2 sm:grid-cols-4';
+      else if (count === 6) gridColsClass = 'grid-cols-3 sm:grid-cols-6';
+
+      const slotHint = isId
+        ? `./assets/ (${count} Foto • Klik untuk perbesar)`
+        : `./assets/ (${count} Photos • Click to zoom)`;
+
+      return `
+        <div class="bg-white/90 border-2 border-ink rounded-xl ${wrapperPad}">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-ink flex items-center gap-1.5">
+              <span>📷</span>
+              <span>${heading}</span>
+            </span>
+            <span class="font-mono text-[9px] sm:text-[10px] text-neutral-600 hidden sm:inline">
+              ${slotHint}
+            </span>
+          </div>
+
+          <div class="grid ${gridColsClass} gap-1.5 sm:gap-2">
+            ${gallery.files.map((filename, idx) => `
+              <button
+                type="button"
+                onclick="openMediaLightbox('${groupKey}', ${idx})"
+                title="./assets/${filename}"
+                class="media-slot relative ${slotHeight} rounded-lg bg-paper overflow-hidden flex flex-col items-center justify-center p-1 text-center group"
+              >
+                <img
+                  src="./assets/${filename}"
+                  alt="${filename}"
+                  class="w-full h-full object-cover rounded-xs"
+                  onload="this.nextElementSibling.classList.add('hidden')"
+                  onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden')"
+                />
+                <div class="flex flex-col items-center justify-center w-full h-full px-0.5">
+                  <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-neutral-500 group-hover:text-ink mb-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                  <span class="font-mono text-[8px] sm:text-[9px] font-bold text-neutral-700 group-hover:text-ink truncate w-full leading-tight">
+                    ${filename}
+                  </span>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. BILINGUAL DATA STORE (ID & EN)
+    // -----------------------------------------------------------------------
+    const CONTENT = {
+      id: {
+        ui: {
+          modeWrapped: "WRAPPED EDITION '26",
+          modeFull: "FULL PORTFOLIO VIEW",
+          btnToFull: "Full Web",
+          btnToWrapped: "▶ Replay Wrapped",
+          quickCv: "Download CV",
+          navBack: "Back",
+          navNext: "Next",
+          navExplore: "Explore",
+          navHintCompact: "← / →",
+          cvModalTitle: "Unduh Curriculum Vitae",
+          cvModalDesc: "Pilih versi bahasa CV Quinasa Rama Herlanlam yang sesuai dengan kebutuhan rekrutmen Anda:",
+          copyEmailInline: "Salin Email",
+          emailCopiedToast: "Email disalin: quinasarama@gmail.com",
+          waMessage: "Halo Quinasa Rama, saya telah melihat portofolio Anda dan tertarik berdiskusi mengenai peluang kerja."
+        },
+        slides: [
+          // SCREEN 1: Overview & Positioning
+          {
+            id: "01",
+            tag: "01 / OVERVIEW & POSITIONING",
+            bgClass: "bg-paper",
+            accentClass: "bg-limePop",
+            name: "Quinasa Rama Herlanlam",
+            badge: "Strategic & Operational Thinker + Data Analyst",
+            location: "Cibitung • Jakarta",
+            summary: "Lulusan S1 Bisnis Digital (IPK 3,86/4,00, Universitas Negeri Jakarta) yang menjembatani strategi bisnis, operasional komersial B2B, dan analisis data untuk mengubah alur kerja kompleks menjadi eksekusi yang terukur.",
+            stats: [
+              { value: "3.86 / 4.00", label: "IPK Bisnis Digital UNJ" },
+              { value: "92% Win Rate", label: "23 Win dari 25+ Proyek B2B" },
+              { value: "-75% Waktu", label: "Otomatisasi 2.000+ Item RFID" },
+              { value: "5 Sistem BI", label: "Excel Ops & SQL Data Warehouse" }
+            ]
+          },
+          // SCREEN 2: Work Experience — PT Accelist Lentera Indonesia
+          {
+            id: "02",
+            tag: "02 / PENGALAMAN KERJA • ENTERPRISE B2B",
+            bgClass: "bg-amberPop",
+            accentClass: "bg-white",
+            mediaKey: "accelist",
+            company: "PT Accelist Lentera Indonesia",
+            role: "Business Development Executive (Kontrak)",
+            period: "Mei 2026 – Agustus 2026",
+            heroStat: "92% Win Rate",
+            heroSub: "23 Proyek Win dari 25+ Pipeline Implementasi TI Enterprise",
+            highlights: [
+              {
+                title: "Key Account & System Enhancement",
+                desc: "Mengelola hubungan klien utama (Toyota Astra Motor & Isuzu Astra Motor Indonesia) dan mengidentifikasi peluang peningkatan sistem bersama tim Presales, Project, dan Support."
+              },
+              {
+                title: "Estimasi Man-Hours, Gantt Chart & SoW",
+                desc: "Menyusun Quotation dan Scope of Work (SoW) berbasis analisis effort man-hours/man-days, alokasi peran (Architect, BA, Developer, PM), serta linimasa Gantt Chart."
+              },
+              {
+                title: "Pipeline Reporting & Tata Kelola Komersial",
+                desc: "Menyajikan laporan Sales Pipeline berkala (Win, Lost, Pending) ke manajemen dan mengawal BAN, Agreement/Annex, PO, BAST, NDA, hingga Invoicing."
+              }
+            ]
+          },
+          // SCREEN 3: Internship Experience — PT MRT Jakarta
+          {
+            id: "03",
+            tag: "03 / PENGALAMAN MAGANG • OPERASIONAL & PRODUK",
+            bgClass: "bg-mintPop",
+            accentClass: "bg-white",
+            mediaKey: "mrt",
+            company: "PT MRT Jakarta (Perseroda)",
+            role: "Digital & IT Infrastructure Business Intern",
+            period: "Februari 2025 – Juli 2025",
+            heroStat: "-75% Waktu Proses",
+            heroSub: "Otomatisasi Registrasi 2.000+ Item Merchandise Berbasis RFID",
+            highlights: [
+              {
+                title: "Aplikasi Android Berbasis Kotlin (RFID)",
+                desc: "Merancang dan mengembangkan aplikasi Android dengan Kotlin untuk mengotomatiskan pencatatan merchandise RFID sehingga memangkas waktu pemrosesan hingga 75%."
+              },
+              {
+                title: "Analisis Infrastruktur Tiket (Python & Excel)",
+                desc: "Menganalisis performa Ticket Vending Machine (TVM) & MyMRTJ Lite untuk menghasilkan rekomendasi optimalisasi layanan WhatsApp Ticketing Agent."
+              },
+              {
+                title: "Pengujian UI/UX & Ekspansi MartiShop",
+                desc: "Melakukan pengujian UI/UX serta analisis umpan balik pengguna untuk perbaikan platform MartiShop hingga mendukung onboarding 2 tenant baru."
+              }
+            ]
+          },
+          // SCREEN 4: Education & Research — UNJ
+          {
+            id: "04",
+            tag: "04 / PENDIDIKAN, RISET & SERTIFIKASI",
+            bgClass: "bg-lavenderPop",
+            accentClass: "bg-white",
+            mediaKey: "pkm",
+            institution: "Universitas Negeri Jakarta",
+            degree: "S1 Bisnis Digital (2022 – 2026)",
+            heroStats: [
+              { value: "IPK 3.86 / 4.00", sub: "Predikat Cumlaude" },
+              { value: "Top 12% Nasional", sub: "PKM-KC 2023 (42.000+ Proposal)" }
+            ],
+            highlights: [
+              {
+                title: "Inovator Terdanai PKM-KC Kemendikbudristek 2023",
+                desc: "Memimpin pengembangan end-to-end MVP IoT terintegrasi aplikasi Android Kotlin menggunakan pendekatan Design Thinking dan prototipe UI/UX di Figma."
+              },
+              {
+                title: "Skripsi Riset Kuantitatif Perbankan",
+                desc: "“The Impact of Digital Transformation on Financial Performance through Operational Efficiency in Banking (2015–2024)”."
+              }
+            ],
+            certifications: [
+              "Associate Data Scientist (BNSP)",
+              "Fast Track Data Analytics (Digital Skola)",
+              "Data Scientist Path (Dicoding Indonesia)"
+            ]
+          },
+          // SCREEN 5: Showcase Karya — 5 Systems (4 Excel BI & Ops + 1 Enterprise SQL DWH)
+          {
+            id: "05",
+            tag: "05 / SHOWCASE KARYA • DATA & BI SYSTEMS",
+            bgClass: "bg-skyPop",
+            accentClass: "bg-white",
+            badgeText: "Excel BI & SQL Server",
+            title: "5 Sistem Operasional, BI & Data Warehouse",
+            subtitle: "Klik tiap proyek untuk melihat pratinjau visual sistem, screenshot dokumentasi, dan dampaknya:"
+          },
+          // SCREEN 6: Culture of Work — 3 Execution Principles
+          {
+            id: "06",
+            tag: "06 / CARA KERJA • WORK CULTURE",
+            bgClass: "bg-coralPop",
+            accentClass: "bg-white",
+            title: "3 Prinsip Eksekusi Kerja",
+            subtitle: "Bagaimana saya memastikan setiap proyek berjalan presisi, transparan, dan efisien:",
+            principles: [
+              {
+                num: "01",
+                title: "Automate the Repetitive",
+                desc: "Mengubah proses manual yang berulang dan rawan human-error menjadi alur otomatis menggunakan formula terstruktur, Python, Kotlin, maupun workflow n8n."
+              },
+              {
+                num: "02",
+                title: "Bridge Business & Tech",
+                desc: "Menerjemahkan kebutuhan bisnis klien ke dalam cetak biru teknis yang terukur, lengkap dengan perhitungan man-hours, Gantt chart, dan alokasi tim."
+              },
+              {
+                num: "03",
+                title: "Zero-Guesswork Control",
+                desc: "Menjaga akurasi data lintas sistem, buffer anggaran, mitigasi risiko (RAIDD Log), serta tata kelola dokumen administrasi secara disiplin."
+              }
+            ]
+          },
+          // SCREEN 7: Closing & Exit / Conversion
+          {
+            id: "07",
+            tag: "07 / PENUTUP • READY TO COLLABORATE",
+            bgClass: "bg-limePop",
+            accentClass: "bg-white",
+            headline: "Ready to Drive Operational & Data Excellence.",
+            subheadline: "Terima kasih telah menyusuri ringkasan perjalanan saya. Lanjutkan eksplorasi ke Full Portfolio untuk detail studi kasus lengkap, atau hubungi saya langsung.",
+            ctaExplore: "Explore Full Portfolio",
+            ctaRewind: "Rewind Wrapped ↺",
+            ctaDownload: "Download CV (ID / EN)",
+            ctaWhatsapp: "Chat via WhatsApp"
+          }
+        ],
+        showcaseProjects: [
+          {
+            shortTitle: "01. Sales & Incentive",
+            title: "Employee Sales & Incentive Dashboard in Excel",
+            mediaKey: "projectA",
+            problem: "Perhitungan pencapaian target penjualan dan skema insentif berjenjang per karyawan memakan waktu lama dan rentan selisih saat evaluasi bulanan.",
+            solution: "Membangun dashboard interaktif berbasis Power Query, XLOOKUP, dan kalkulasi tier insentif otomatis dengan filter dinamis per periode dan tim.",
+            impact: "Mempercepat rekapitulasi komisi secara real-time dan memberikan visibilitas transparan atas top performers kepada manajemen.",
+            previewType: "incentive"
+          },
+          {
+            shortTitle: "02. PM & RAIDD Log",
+            title: "MS Excel for Project Management (Gantt & RAIDD)",
+            mediaKey: "projectB",
+            problem: "Tim operasional kesulitan memantau progres aktivitas, alokasi man-hours, risiko proyek, dan buffer biaya dalam satu kerangka kontrol terpadu.",
+            solution: "Merancang sistem manajemen proyek dengan Gantt Chart (planning, monitoring, alokasi man-hours), RAIDD Log terstruktur, serta estimasi anggaran berbasis aktivitas + buffer.",
+            impact: "Mendeteksi potensi keterlambatan dan pembengkakan biaya lebih dini sebelum memengaruhi tenggat delivery klien.",
+            previewType: "pm_raidd"
+          },
+          {
+            shortTitle: "03. Timeline & Kanban",
+            title: "Project Management Dashboard: Timeline, Budget & Kanban",
+            mediaKey: "projectC",
+            problem: "Pemantauan status tugas harian sering terpisah dari pelacakan serapan anggaran proyek sehingga menyulitkan pengambilan keputusan cepat.",
+            solution: "Mengintegrasikan Timeline tracker, Budget Burn vs. Planned tracker, dan visual Kanban Board (To Do, In Progress, Review, Done) dalam satu dashboard terpusat.",
+            impact: "Menyatukan visibilitas eksekusi harian tim teknis dengan kontrol kesehatan anggaran proyek dalam satu layar.",
+            previewType: "kanban"
+          },
+          {
+            shortTitle: "04. Sales Pipeline CRM",
+            title: "Dashboard Sales Pipeline CRM in Excel",
+            mediaKey: "projectD",
+            problem: "Pelacakan status deal B2B (Win, Lost, Pending) dan proyeksi pendapatan dari berbagai akun klien belum terstandarisasi untuk laporan manajemen.",
+            solution: "Membangun CRM Sales Pipeline tracker dengan analisis konversi per tahapan deal, alasan Lost, nilai kontrak tertimbang, dan ringkasan eksekutif otomatis.",
+            impact: "Mempermudah presentasi laporan pipeline rutin kepada manajemen dan meningkatkan akurasi prioritas follow-up akun.",
+            previewType: "crm"
+          },
+          {
+            shortTitle: "05. SQL Data Warehouse",
+            title: "Enterprise SQL Data Warehouse (Medallion & Star Schema)",
+            mediaKey: "projectE",
+            problem: "Sistem pelaporan di perusahaan sangat lambat karena data CRM dan ERP yang terpencar di berbagai sumber.",
+            solution: "Merancang automated data warehouse yang mengintegrasikan seluruh data dari berbagai sumber (CRM/ERP) menggunakan Medallion Architecture (Bronze, Silver, Gold layers) di SQL Server serta struktur Star Schema melalui automated ETL pipelines.",
+            impact: "Waktu pemrosesan dan ekstraksi pelaporan berkurang drastis sehingga laporan dilakukan secara real-time, sekaligus mengungkap strategic insight bahwa satu kategori produk mendorong >90% total revenue untuk panduan strategi penjualan.",
+            previewType: "dwh"
+          }
+        ]
+      },
+
+      // =====================================================================
+      // ENGLISH TRANSLATION STORE
+      // =====================================================================
+      en: {
+        ui: {
+          modeWrapped: "WRAPPED EDITION '26",
+          modeFull: "FULL PORTFOLIO VIEW",
+          btnToFull: "Full Web",
+          btnToWrapped: "▶ Replay Wrapped",
+          quickCv: "Download CV",
+          navBack: "Back",
+          navNext: "Next",
+          navExplore: "Explore",
+          navHintCompact: "← / →",
+          cvModalTitle: "Download Curriculum Vitae",
+          cvModalDesc: "Select the preferred language version of Quinasa Rama Herlanlam's ATS-ready PDF resume:",
+          copyEmailInline: "Copy Email",
+          emailCopiedToast: "Email copied: quinasarama@gmail.com",
+          waMessage: "Hi Quinasa Rama, I reviewed your portfolio and would love to discuss potential opportunities."
+        },
+        slides: [
+          // SCREEN 1
+          {
+            id: "01",
+            tag: "01 / OVERVIEW & POSITIONING",
+            bgClass: "bg-paper",
+            accentClass: "bg-limePop",
+            name: "Quinasa Rama Herlanlam",
+            badge: "Strategic & Operational Thinker + Data Analyst",
+            location: "Cibitung • Open to Jakarta Placement",
+            summary: "Digital Business Graduate (GPA 3.86/4.00, Universitas Negeri Jakarta) bridging business strategy, B2B commercial operations, and data analytics to turn complex workflows into measurable execution.",
+            stats: [
+              { value: "3.86 / 4.00", label: "GPA • Digital Business UNJ" },
+              { value: "92% Win Rate", label: "23 Wins of 25+ B2B Projects" },
+              { value: "-75% Time", label: "Automated 2,000+ RFID Items" },
+              { value: "5 BI Systems", label: "Excel Ops & SQL Data Warehouse" }
+            ]
+          },
+          // SCREEN 2
+          {
+            id: "02",
+            tag: "02 / WORK EXPERIENCE • ENTERPRISE B2B",
+            bgClass: "bg-amberPop",
+            accentClass: "bg-white",
+            mediaKey: "accelist",
+            company: "PT Accelist Lentera Indonesia",
+            role: "Business Development Executive (Contract-Based)",
+            period: "May 2026 – August 2026",
+            heroStat: "92% Win Rate",
+            heroSub: "23 Wins Out of 25+ Enterprise IT Pipeline Projects",
+            highlights: [
+              {
+                title: "Key Account & System Enhancements",
+                desc: "Managed enterprise client relationships (Toyota Astra Motor & Isuzu Astra Motor Indonesia) and identified system enhancements alongside Presales, Project, and Support teams."
+              },
+              {
+                title: "Man-Hours Estimation, Gantt Charts & SoW",
+                desc: "Formulated data-driven Quotations and Scopes of Work (SoW) by analyzing effort man-hours/man-days, role allocations (Architect, BA, Developer, PM), and Gantt Chart timelines."
+              },
+              {
+                title: "Pipeline Reporting & Commercial Governance",
+                desc: "Delivered regular Sales Pipeline reports (Win, Lost, Pending) to management and oversaw BAN, Agreement/Annex, PO, BAST, NDA, and Invoicing."
+              }
+            ]
+          },
+          // SCREEN 3
+          {
+            id: "03",
+            tag: "03 / INTERNSHIP EXPERIENCE • OPS & PRODUCT",
+            bgClass: "bg-mintPop",
+            accentClass: "bg-white",
+            mediaKey: "mrt",
+            company: "PT MRT Jakarta (Perseroda)",
+            role: "Digital & IT Infrastructure Business Intern",
+            period: "February 2025 – July 2025",
+            heroStat: "-75% Processing Time",
+            heroSub: "Automated Registration Across 2,000+ RFID Merchandise Items",
+            highlights: [
+              {
+                title: "Kotlin-Based Android App (RFID Automation)",
+                desc: "Engineered a Kotlin Android application to automate RFID merchandise registration, cutting manual processing time by 75% across 2,000+ items."
+              },
+              {
+                title: "Ticketing Infrastructure Analytics (Python & Excel)",
+                desc: "Analyzed Ticket Vending Machine (TVM) & MyMRTJ Lite operational data to drive data-backed optimizations for WhatsApp Ticketing Agent services."
+              },
+              {
+                title: "UI/UX Testing & MartiShop Tenant Growth",
+                desc: "Conducted UI/UX testing and translated user feedback into measurable MartiShop improvements, successfully onboarding 2 new tenants."
+              }
+            ]
+          },
+          // SCREEN 4
+          {
+            id: "04",
+            tag: "04 / EDUCATION, RESEARCH & CERTIFICATIONS",
+            bgClass: "bg-lavenderPop",
+            accentClass: "bg-white",
+            mediaKey: "pkm",
+            institution: "Universitas Negeri Jakarta",
+            degree: "Bachelor's Degree in Digital Business (2022 – 2026)",
+            heroStats: [
+              { value: "GPA 3.86 / 4.00", sub: "Honors Graduate" },
+              { value: "Top 12% Nationally", sub: "PKM-KC 2023 (42,000+ Proposals)" }
+            ],
+            highlights: [
+              {
+                title: "PKM-KC Kemendikbudristek 2023 Funded Innovator",
+                desc: "Led end-to-end development of a Kotlin-based IoT MVP using Design Thinking methodology and Figma for interactive UI/UX prototyping."
+              },
+              {
+                title: "Quantitative Banking Research Thesis",
+                desc: "“The Impact of Digital Transformation on Financial Performance through Operational Efficiency in Banking for the Period 2015–2024”."
+              }
+            ],
+            certifications: [
+              "Associate Data Scientist (BNSP)",
+              "Fast Track Data Analytics (Digital Skola)",
+              "Data Scientist Path (Dicoding Indonesia)"
+            ]
+          },
+          // SCREEN 5
+          {
+            id: "05",
+            tag: "05 / WORK SHOWCASE • DATA & BI SYSTEMS",
+            bgClass: "bg-skyPop",
+            accentClass: "bg-white",
+            badgeText: "Excel BI & SQL Server",
+            title: "5 Operational, BI & Data Warehouse Systems",
+            subtitle: "Switch between projects to inspect interactive system previews, project screenshots, and measurable impact:"
+          },
+          // SCREEN 6
+          {
+            id: "06",
+            tag: "06 / CULTURE OF WORK • EXECUTION PRINCIPLES",
+            bgClass: "bg-coralPop",
+            accentClass: "bg-white",
+            title: "3 Core Execution Principles",
+            subtitle: "How I ensure every operational workflow and analytical deliverable stays accurate and scalable:",
+            principles: [
+              {
+                num: "01",
+                title: "Automate the Repetitive",
+                desc: "Eliminating manual bottlenecks and human error with structured formulas, Python scripts, Kotlin apps, and n8n workflow automation."
+              },
+              {
+                num: "02",
+                title: "Bridge Business & Tech",
+                desc: "Translating client business goals into clear technical blueprints—complete with man-hour estimations, Gantt charts, and role allocations."
+              },
+              {
+                num: "03",
+                title: "Zero-Guesswork Control",
+                desc: "Maintaining strict cross-system data accuracy (CRM & ERP), cost buffers, RAIDD risk tracking, and end-to-end commercial governance."
+              }
+            ]
+          },
+          // SCREEN 7
+          {
+            id: "07",
+            tag: "07 / CLOSING • READY TO COLLABORATE",
+            bgClass: "bg-limePop",
+            accentClass: "bg-white",
+            headline: "Ready to Drive Operational & Data Excellence.",
+            subheadline: "Thank you for going through my Guided Wrapped story. Explore the Full Portfolio for complete case studies, or reach out directly.",
+            ctaExplore: "Explore Full Portfolio",
+            ctaRewind: "Rewind Wrapped ↺",
+            ctaDownload: "Download CV (ID / EN)",
+            ctaWhatsapp: "Chat via WhatsApp"
+          }
+        ],
+        showcaseProjects: [
+          {
+            shortTitle: "01. Sales & Incentive",
+            title: "Employee Sales & Incentive Dashboard in Excel",
+            mediaKey: "projectA",
+            problem: "Calculating tiered sales commissions and individual quota attainment manually created delays and reconciliation discrepancies.",
+            solution: "Built an automated incentive engine and executive dashboard using Power Query, XLOOKUP, and dynamic period/team slicers.",
+            impact: "Delivered instant commission visibility and clear top-performer benchmarking for management decisions.",
+            previewType: "incentive"
+          },
+          {
+            shortTitle: "02. PM & RAIDD Log",
+            title: "MS Excel for Project Management (Gantt & RAIDD)",
+            mediaKey: "projectB",
+            problem: "Project teams lacked a unified tracker connecting activity progress, man-hour allocation, risk logs, and cost-buffered budgets.",
+            solution: "Engineered a comprehensive PM workbook featuring Gantt Charts (planning, monitoring, man-hours), RAIDD Log, and activity-based buffered budgeting.",
+            impact: "Enabled proactive bottleneck detection and strict cost alignment prior to client delivery milestones.",
+            previewType: "pm_raidd"
+          },
+          {
+            shortTitle: "03. Timeline & Kanban",
+            title: "Project Management Dashboard: Timeline, Budget & Kanban",
+            mediaKey: "projectC",
+            problem: "Daily task execution tracking was disconnected from budget burn monitoring, slowing down operational status reviews.",
+            solution: "Integrated a Timeline schedule, Budget Burn vs. Planned tracker, and visual Kanban board (To Do, In Progress, Review, Done) into one dashboard.",
+            impact: "Unified daily team execution visibility with real-time financial health monitoring on a single screen.",
+            previewType: "kanban"
+          },
+          {
+            shortTitle: "04. Sales Pipeline CRM",
+            title: "Dashboard Sales Pipeline CRM in Excel",
+            mediaKey: "projectD",
+            problem: "Tracking B2B deal stages (Win, Lost, Pending) and weighted revenue forecasts across accounts lacked standardized executive reporting.",
+            solution: "Created a CRM Sales Pipeline dashboard featuring stage conversion analytics, Lost reason breakdown, and automated management summaries.",
+            impact: "Streamlined recurring pipeline reviews with leadership and sharpened account follow-up prioritization.",
+            previewType: "crm"
+          },
+          {
+            shortTitle: "05. SQL Data Warehouse",
+            title: "Enterprise SQL Data Warehouse (Medallion & Star Schema)",
+            mediaKey: "projectE",
+            problem: "Enterprise reporting suffered from severe latency because CRM and ERP data were fragmented across disparate source systems.",
+            solution: "Architected an automated data warehouse consolidating multi-source CRM and ERP data in SQL Server using Medallion Architecture (Bronze, Silver, Gold layers) and Star Schema modeling via automated ETL pipelines.",
+            impact: "Drastically reduced processing and extraction latency to enable real-time reporting, uncovering a strategic insight that a single product category drove >90% of total revenue to guide sales strategy.",
+            previewType: "dwh"
+          }
+        ]
+      }
+    };
+
+    // -----------------------------------------------------------------------
+    // 4. VISUAL WIREFRAME / SYSTEM MOCKUPS FOR THE 5 SHOWCASE PROJECTS
+    // -----------------------------------------------------------------------
+    function renderProjectVisualMockup(type, compact = false) {
+      const pad = compact ? 'p-2' : 'p-3';
+      const innerPad = compact ? 'p-1.5' : 'p-2';
+      const mbGap = compact ? 'mb-1.5' : 'mb-2.5';
+
+      if (type === 'incentive') {
+        return `
+          <div class="bg-paper border-2 border-ink rounded-xl ${pad} font-mono text-[10px] sm:text-[11px]">
+            <div class="flex items-center justify-between border-b border-ink/20 pb-1 ${mbGap}">
+              <span class="font-bold text-ink">EXCEL BI // SALES & INCENTIVE</span>
+              <span class="px-1.5 py-0.5 rounded bg-limePop border border-ink text-[9px] font-bold">POWER QUERY</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 ${mbGap}">
+              <div class="bg-white border border-ink rounded-lg ${innerPad}">
+                <div class="text-[8px] sm:text-[9px] text-neutral-500">TOTAL REVENUE</div>
+                <div class="font-bold text-xs text-ink">Rp 4.82B</div>
+                <div class="text-[8px] sm:text-[9px] text-emerald-700 font-bold">+18.4% vs Target</div>
+              </div>
+              <div class="bg-white border border-ink rounded-lg ${innerPad}">
+                <div class="text-[8px] sm:text-[9px] text-neutral-500">AVG ATTAINMENT</div>
+                <div class="font-bold text-xs text-ink">112.5%</div>
+                <div class="text-[8px] sm:text-[9px] text-emerald-700 font-bold">Tier-3 Unlocked</div>
+              </div>
+              <div class="bg-white border border-ink rounded-lg ${innerPad}">
+                <div class="text-[8px] sm:text-[9px] text-neutral-500">INCENTIVE POOL</div>
+                <div class="font-bold text-xs text-ink">Rp 142M</div>
+                <div class="text-[8px] sm:text-[9px] text-neutral-600">Auto-Calculated</div>
+              </div>
+            </div>
+            <div class="space-y-1 bg-white border border-ink rounded-lg ${innerPad}">
+              <div class="text-[9px] font-bold">TOP REP QUOTA ATTAINMENT</div>
+              <div>
+                <div class="flex justify-between text-[9px]"><span>Rep A (Enterprise)</span><span class="font-bold">128%</span></div>
+                <div class="w-full h-1.5 bg-neutral-200 rounded-full overflow-hidden border border-ink/30"><div class="h-full bg-emerald-500 w-[92%]"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[9px]"><span>Rep B (Key Account)</span><span class="font-bold">109%</span></div>
+                <div class="w-full h-1.5 bg-neutral-200 rounded-full overflow-hidden border border-ink/30"><div class="h-full bg-amber-400 w-[78%]"></div></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (type === 'pm_raidd') {
+        return `
+          <div class="bg-paper border-2 border-ink rounded-xl ${pad} font-mono text-[10px] sm:text-[11px]">
+            <div class="flex items-center justify-between border-b border-ink/20 pb-1 ${mbGap}">
+              <span class="font-bold text-ink">PM GOVERNANCE // GANTT + RAIDD</span>
+              <span class="px-1.5 py-0.5 rounded bg-amberPop border border-ink text-[9px] font-bold">MAN-HOURS</span>
+            </div>
+            <div class="bg-white border border-ink rounded-lg ${innerPad} ${mbGap} space-y-1">
+              <div class="flex justify-between text-[9px] font-bold text-neutral-600">
+                <span>ACTIVITY & GANTT</span><span>W1 • W2 • W3 • W4</span>
+              </div>
+              <div class="grid grid-cols-12 items-center gap-1 text-[9px]">
+                <span class="col-span-5 truncate">1. Req & SoW</span>
+                <div class="col-span-7 bg-neutral-100 h-2 rounded border border-ink/20 flex items-center px-0.5">
+                  <div class="h-1 bg-emerald-500 rounded-xs w-5/12"></div>
+                </div>
+              </div>
+              <div class="grid grid-cols-12 items-center gap-1 text-[9px]">
+                <span class="col-span-5 truncate">2. Dev (160 MH)</span>
+                <div class="col-span-7 bg-neutral-100 h-2 rounded border border-ink/20 flex items-center px-0.5">
+                  <div class="h-1 bg-amber-400 rounded-xs w-7/12 ml-3"></div>
+                </div>
+              </div>
+              <div class="grid grid-cols-12 items-center gap-1 text-[9px]">
+                <span class="col-span-5 truncate">3. UAT & BAST</span>
+                <div class="col-span-7 bg-neutral-100 h-2 rounded border border-ink/20 flex items-center px-0.5">
+                  <div class="h-1 bg-indigo-500 rounded-xs w-4/12 ml-auto"></div>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <div class="bg-white border border-ink rounded-lg ${innerPad}">
+                <div class="text-[8px] sm:text-[9px] text-neutral-500">RAIDD LOG STATUS</div>
+                <div class="font-bold text-xs text-rose-700">2 Risks • 1 Dep</div>
+              </div>
+              <div class="bg-white border border-ink rounded-lg ${innerPad}">
+                <div class="text-[8px] sm:text-[9px] text-neutral-500">COST + 10% BUFFER</div>
+                <div class="font-bold text-xs text-emerald-700">On-Budget (94%)</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (type === 'kanban') {
+        return `
+          <div class="bg-paper border-2 border-ink rounded-xl ${pad} font-mono text-[10px] sm:text-[11px]">
+            <div class="flex items-center justify-between border-b border-ink/20 pb-1 ${mbGap}">
+              <span class="font-bold text-ink">INTEGRATED TRACKER // KANBAN + BUDGET</span>
+              <span class="px-1.5 py-0.5 rounded bg-mintPop border border-ink text-[9px] font-bold">78% DONE</span>
+            </div>
+            <div class="bg-white border border-ink rounded-lg ${innerPad} ${mbGap}">
+              <div class="flex justify-between text-[9px] mb-1">
+                <span class="font-bold">BUDGET BURN: Rp 185M / Rp 240M</span>
+                <span class="text-emerald-700 font-bold">77.1%</span>
+              </div>
+              <div class="w-full h-1.5 bg-neutral-200 rounded-full overflow-hidden border border-ink/40">
+                <div class="h-full bg-teal-500 w-[77%]"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 text-[9px]">
+              <div class="bg-white border border-ink rounded-lg p-1.5">
+                <div class="font-bold text-neutral-600 border-b border-ink/15 pb-0.5 mb-1">TO DO (3)</div>
+                <div class="bg-neutral-100 p-0.5 rounded border border-ink/20 truncate">API Load Test</div>
+              </div>
+              <div class="bg-amberPop/60 border border-ink rounded-lg p-1.5">
+                <div class="font-bold text-amber-900 border-b border-ink/15 pb-0.5 mb-1">DOING (2)</div>
+                <div class="bg-white p-0.5 rounded border border-ink/30 truncate">ERP Sync</div>
+              </div>
+              <div class="bg-limePop/70 border border-ink rounded-lg p-1.5">
+                <div class="font-bold text-emerald-900 border-b border-ink/15 pb-0.5 mb-1">DONE (9)</div>
+                <div class="bg-white p-0.5 rounded border border-ink/30 truncate">SoW & PO</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (type === 'dwh') {
+        return `
+          <div class="bg-paper border-2 border-ink rounded-xl ${pad} font-mono text-[10px] sm:text-[11px]">
+            <div class="flex items-center justify-between border-b border-ink/20 pb-1 ${mbGap}">
+              <span class="font-bold text-ink">SQL SERVER DWH // MEDALLION + STAR SCHEMA</span>
+              <span class="px-1.5 py-0.5 rounded bg-limePop border border-ink text-[9px] font-bold">AUTO ETL</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 ${mbGap}">
+              <div class="bg-amberPop/75 border border-ink rounded-lg ${innerPad}">
+                <div class="text-[8px] sm:text-[9px] text-neutral-700 font-bold">01. BRONZE</div>
+                <div class="font-bold text-xs text-ink">Raw CRM/ERP</div>
+                <div class="text-[8px] sm:text-[9px] text-neutral-600">Multi-Source</div>
+              </div>
+              <div class="bg-skyPop/80 border border-ink rounded-lg ${innerPad}">
+                <div class="text-[8px] sm:text-[9px] text-neutral-700 font-bold">02. SILVER</div>
+                <div class="font-bold text-xs text-ink">Cleansed</div>
+                <div class="text-[8px] sm:text-[9px] text-neutral-600">Standardized</div>
+              </div>
+              <div class="bg-limePop/80 border border-ink rounded-lg ${innerPad}">
+                <div class="text-[8px] sm:text-[9px] text-neutral-700 font-bold">03. GOLD</div>
+                <div class="font-bold text-xs text-ink">Star Schema</div>
+                <div class="text-[8px] sm:text-[9px] text-neutral-600">Fact &amp; Dim BI</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <div class="bg-white border border-ink rounded-lg ${innerPad}">
+                <div class="text-[8px] sm:text-[9px] text-neutral-500">REPORTING SPEED</div>
+                <div class="font-bold text-xs text-emerald-700">Real-Time Extract</div>
+              </div>
+              <div class="bg-white border border-ink rounded-lg ${innerPad}">
+                <div class="text-[8px] sm:text-[9px] text-neutral-500">REVENUE DRIVER</div>
+                <div class="font-bold text-xs text-ink">1 Cat = &gt;90% Rev</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Default: 'crm'
+      return `
+        <div class="bg-paper border-2 border-ink rounded-xl ${pad} font-mono text-[10px] sm:text-[11px]">
+          <div class="flex items-center justify-between border-b border-ink/20 pb-1 ${mbGap}">
+            <span class="font-bold text-ink">SALES PIPELINE CRM // B2B ANALYTICS</span>
+            <span class="px-1.5 py-0.5 rounded bg-lavenderPop border border-ink text-[9px] font-bold">92% WIN</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 ${mbGap}">
+            <div class="bg-limePop border border-ink rounded-lg ${innerPad}">
+              <div class="text-[8px] sm:text-[9px] text-neutral-700">CLOSED WIN</div>
+              <div class="font-bold text-xs text-ink">23 Deals</div>
+            </div>
+            <div class="bg-amberPop border border-ink rounded-lg ${innerPad}">
+              <div class="text-[8px] sm:text-[9px] text-neutral-700">PENDING / NEGO</div>
+              <div class="font-bold text-xs text-ink">4 Deals</div>
+            </div>
+            <div class="bg-coralPop border border-ink rounded-lg ${innerPad}">
+              <div class="text-[8px] sm:text-[9px] text-neutral-700">CLOSED LOST</div>
+              <div class="font-bold text-xs text-ink">2 Deals</div>
+            </div>
+          </div>
+          <div class="bg-white border border-ink rounded-lg ${innerPad} space-y-1">
+            <div class="text-[9px] font-bold">PIPELINE STAGE FUNNEL</div>
+            <div class="flex items-center gap-2 text-[9px]">
+              <span class="w-16 sm:w-20 shrink-0">Quotation</span>
+              <div class="h-1.5 bg-sky-500 border border-ink rounded-xs w-full"></div>
+              <span class="font-bold">100%</span>
+            </div>
+            <div class="flex items-center gap-2 text-[9px]">
+              <span class="w-16 sm:w-20 shrink-0">BAN / Nego</span>
+              <div class="h-1.5 bg-indigo-500 border border-ink rounded-xs w-[88%]"></div>
+              <span class="font-bold">88%</span>
+            </div>
+            <div class="flex items-center gap-2 text-[9px]">
+              <span class="w-16 sm:w-20 shrink-0">PO & BAST</span>
+              <div class="h-1.5 bg-emerald-500 border border-ink rounded-xs w-[80%]"></div>
+              <span class="font-bold">80%</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. RENDER GUIDED WRAPPED SLIDES (1 TO 7 — COMPACT ZERO-SCROLL FIT)
+    // -----------------------------------------------------------------------
+    function renderCurrentSlide() {
+      const langData = CONTENT[state.lang];
+      const slide = langData.slides[state.currentSlide];
+      const container = document.getElementById('slide-card-container');
+
+      // Update Progress Segments
+      const segmentsEl = document.getElementById('story-progress-segments');
+      segmentsEl.innerHTML = langData.slides.map((s, idx) => {
+        const isActive = idx === state.currentSlide;
+        const isCompleted = idx < state.currentSlide;
+        let colorClass = 'bg-white';
+        if (isActive) colorClass = 'bg-ink';
+        else if (isCompleted) colorClass = 'bg-ink/55';
+        return `
+          <button
+            onclick="goToSlide(${idx})"
+            aria-label="Slide ${idx + 1}"
+            class="h-2 rounded-full border border-ink transition-all ${colorClass} hover:opacity-80 focus:outline-none"
+          ></button>
+        `;
+      }).join('');
+
+      // Update Counter Badge
+      document.getElementById('slide-counter-badge').textContent = `${slide.id}/07`;
+
+      // Update Bottom & Side Back / Next Button States
+      const prevBtn = document.getElementById('btn-prev-slide');
+      const nextBtn = document.getElementById('btn-next-slide');
+      const nextLabel = document.getElementById('btn-next-label');
+      const nextArrow = document.getElementById('btn-next-arrow');
+
+      const sidePrevBtn = document.getElementById('btn-side-prev');
+      const sideNextBtn = document.getElementById('btn-side-next');
+      const sideNextLabel = document.getElementById('btn-side-next-label');
+      const sideNextArrow = document.getElementById('btn-side-next-arrow');
+
+      const isFirst = state.currentSlide === 0;
+      const isLast = state.currentSlide === TOTAL_SLIDES - 1;
+
+      prevBtn.disabled = isFirst;
+      sidePrevBtn.disabled = isFirst;
+
+      if (isLast) {
+        nextLabel.textContent = langData.ui.navExplore;
+        nextArrow.textContent = '↗';
+        nextBtn.classList.remove('bg-ink', 'text-limePop');
+        nextBtn.classList.add('bg-limePop', 'text-ink');
+
+        sideNextLabel.textContent = langData.ui.navExplore;
+        sideNextArrow.textContent = '↗';
+        sideNextBtn.classList.remove('bg-ink', 'text-limePop');
+        sideNextBtn.classList.add('bg-limePop', 'text-ink');
+      } else {
+        nextLabel.textContent = langData.ui.navNext;
+        nextArrow.textContent = '→';
+        nextBtn.classList.remove('bg-limePop', 'text-ink');
+        nextBtn.classList.add('bg-ink', 'text-limePop');
+
+        sideNextLabel.textContent = langData.ui.navNext;
+        sideNextArrow.textContent = '→';
+        sideNextBtn.classList.remove('bg-limePop', 'text-ink');
+        sideNextBtn.classList.add('bg-ink', 'text-limePop');
+      }
+
+      // Build Slide Inner HTML
+      let innerHtml = '';
+
+      if (state.currentSlide === 0) {
+        // SCREEN 1: Overview & Positioning
+        innerHtml = `
+          <div class="nb-card ${slide.bgClass} rounded-2xl p-4 sm:p-6 animate-slide-in">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-ink text-limePop">
+                ${slide.tag}
+              </span>
+              <span class="font-mono text-[11px] sm:text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-white border border-ink">
+                📍 ${slide.location}
+              </span>
+            </div>
+
+            <div class="inline-block px-2.5 py-0.5 rounded-lg bg-limePop border-2 border-ink font-display font-bold text-xs sm:text-sm mb-2">
+              ${slide.badge}
+            </div>
+
+            <h1 class="font-display font-bold text-2xl sm:text-4xl tracking-tight leading-[1.1] mb-2.5">
+              ${slide.name}
+            </h1>
+
+            <p class="text-xs sm:text-base text-neutral-800 leading-relaxed max-w-3xl mb-4">
+              ${slide.summary}
+            </p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
+              ${slide.stats.map(st => `
+                <div class="nb-card-sm bg-white rounded-xl p-2.5 sm:p-3">
+                  <div class="font-display font-bold text-base sm:text-lg text-ink">${st.value}</div>
+                  <div class="text-[11px] text-neutral-600 mt-0.5 leading-snug">${st.label}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.currentSlide === 1 || state.currentSlide === 2) {
+        // SCREEN 2 (Accelist: 2 photos) & SCREEN 3 (MRT Jakarta: 4 photos)
+        innerHtml = `
+          <div class="nb-card ${slide.bgClass} rounded-2xl p-3.5 sm:p-5 animate-slide-in">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-ink text-white">
+                ${slide.tag}
+              </span>
+              <span class="font-mono text-[11px] sm:text-xs font-bold px-2.5 py-0.5 rounded-lg bg-white border border-ink">
+                ${slide.period}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-center mb-2.5">
+              <div class="lg:col-span-7">
+                <h2 class="font-display font-bold text-xl sm:text-3xl tracking-tight leading-tight">
+                  ${slide.company}
+                </h2>
+                <p class="font-semibold text-xs sm:text-sm text-neutral-800 mt-0.5">
+                  ${slide.role}
+                </p>
+              </div>
+              <div class="lg:col-span-5 nb-card-sm bg-ink text-limePop rounded-xl p-2.5">
+                <div class="font-display font-bold text-lg sm:text-2xl leading-none">${slide.heroStat}</div>
+                <div class="text-[11px] text-white/90 mt-1 leading-snug">${slide.heroSub}</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+              ${slide.highlights.map((item, i) => `
+                <div class="nb-card-sm bg-white rounded-xl p-2.5 flex flex-col justify-between">
+                  <div>
+                    <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-neutral-100 border border-ink">0${i + 1}</span>
+                    <h3 class="font-display font-bold text-xs sm:text-sm mt-1 mb-0.5 leading-snug">${item.title}</h3>
+                    <p class="text-[11px] text-neutral-700 leading-snug">${item.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Adaptive Photo Documentation Strip -->
+            ${renderMediaPlaceholderStrip(slide.mediaKey, { compact: true })}
+          </div>
+        `;
+      } else if (state.currentSlide === 3) {
+        // SCREEN 4: Education, Research & Certifications + 5 PKM-KC & Certificate Placeholders
+        innerHtml = `
+          <div class="nb-card ${slide.bgClass} rounded-2xl p-3.5 sm:p-5 animate-slide-in">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-ink text-white">
+                ${slide.tag}
+              </span>
+            </div>
+
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 mb-2.5">
+              <div>
+                <h2 class="font-display font-bold text-xl sm:text-3xl tracking-tight">${slide.institution}</h2>
+                <p class="font-semibold text-xs sm:text-sm text-neutral-800 mt-0.5">${slide.degree}</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${slide.heroStats.map(hs => `
+                  <div class="nb-card-sm bg-ink text-white rounded-xl px-3 py-1.5">
+                    <div class="font-display font-bold text-sm sm:text-base text-limePop leading-tight">${hs.value}</div>
+                    <div class="text-[10px] text-white/85">${hs.sub}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-2.5">
+              ${slide.highlights.map(item => `
+                <div class="nb-card-sm bg-white rounded-xl p-2.5">
+                  <h3 class="font-display font-bold text-xs sm:text-sm mb-0.5">${item.title}</h3>
+                  <p class="text-[11px] text-neutral-700 leading-snug">${item.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="nb-card-sm bg-white rounded-xl p-2 flex flex-wrap items-center gap-1.5">
+              <span class="font-mono text-[10px] sm:text-[11px] font-bold uppercase bg-lavenderPop border border-ink px-2 py-0.5 rounded-lg">
+                Certifications:
+              </span>
+              ${slide.certifications.map(cert => `
+                <span class="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-paper border border-ink">
+                  ✓ ${cert}
+                </span>
+              `).join('')}
+            </div>
+
+            <!-- 5-Slot Photo Documentation Strip (PKM1.jpg .. PKM5.png) -->
+            ${renderMediaPlaceholderStrip(slide.mediaKey, { compact: true })}
+          </div>
+        `;
+      } else if (state.currentSlide === 4) {
+        // SCREEN 5: Showcase Karya — 5 Systems (4 Excel BI & Ops + 1 SQL Data Warehouse)
+        const projects = langData.showcaseProjects;
+        const activeProj = projects[state.activeShowcaseProject];
+
+        innerHtml = `
+          <div class="nb-card ${slide.bgClass} rounded-2xl p-3.5 sm:p-5 animate-slide-in">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-ink text-white">
+                ${slide.tag}
+              </span>
+              <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-white border border-ink">
+                ${slide.badgeText}
+              </span>
+            </div>
+
+            <h2 class="font-display font-bold text-lg sm:text-2xl tracking-tight leading-tight">${slide.title}</h2>
+            <p class="text-[11px] sm:text-xs text-neutral-700 mt-0.5 mb-2">${slide.subtitle}</p>
+
+            <!-- Interactive Project Tabs (5 Projects) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 sm:gap-2 mb-2.5">
+              ${projects.map((p, idx) => {
+                const isSel = idx === state.activeShowcaseProject;
+                return `
+                  <button
+                    onclick="selectShowcaseProject(${idx})"
+                    class="nb-btn px-2 py-1.5 rounded-xl text-left font-display font-bold text-[11px] sm:text-xs leading-tight ${isSel ? 'bg-ink text-limePop' : 'bg-white text-ink hover:bg-limePop/50'}"
+                  >
+                    ${p.shortTitle}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Selected Project Detail + Visual Mockup + Adaptive Screenshot Slots -->
+            <div class="nb-card-sm bg-white rounded-xl p-3 sm:p-3.5 grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+              <div class="lg:col-span-6 space-y-1.5">
+                <h3 class="font-display font-bold text-sm sm:text-base leading-snug">${activeProj.title}</h3>
+                <div class="text-[11px] sm:text-xs space-y-1 text-neutral-800 leading-snug">
+                  <p><span class="font-mono text-[10px] font-bold bg-coralPop px-1.5 py-0.5 rounded border border-ink/40">PROBLEM</span> ${activeProj.problem}</p>
+                  <p><span class="font-mono text-[10px] font-bold bg-skyPop px-1.5 py-0.5 rounded border border-ink/40">SOLUTION</span> ${activeProj.solution}</p>
+                  <p><span class="font-mono text-[10px] font-bold bg-limePop px-1.5 py-0.5 rounded border border-ink/40">IMPACT</span> ${activeProj.impact}</p>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6">
+                ${renderProjectVisualMockup(activeProj.previewType, true)}
+                <!-- Adaptive Project Screenshot Strip (3 slots for A, 5 slots for B/C/D, 6 slots for E) -->
+                ${renderMediaPlaceholderStrip(activeProj.mediaKey, { compact: true })}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.currentSlide === 5) {
+        // SCREEN 6: Culture of Work — 3 Execution Principles
+        innerHtml = `
+          <div class="nb-card ${slide.bgClass} rounded-2xl p-4 sm:p-6 animate-slide-in">
+            <div class="mb-2.5">
+              <span class="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-ink text-white">
+                ${slide.tag}
+              </span>
+            </div>
+
+            <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight">${slide.title}</h2>
+            <p class="text-xs sm:text-sm text-neutral-800 mt-1 mb-3.5">${slide.subtitle}</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              ${slide.principles.map(pr => `
+                <div class="nb-card-sm bg-white rounded-xl p-3.5 sm:p-4 flex flex-col justify-between">
+                  <div>
+                    <div class="w-8 h-8 rounded-lg bg-ink text-limePop font-mono font-bold text-xs flex items-center justify-center mb-2">
+                      ${pr.num}
+                    </div>
+                    <h3 class="font-display font-bold text-sm sm:text-base mb-1.5">${pr.title}</h3>
+                    <p class="text-[11px] sm:text-xs text-neutral-700 leading-relaxed">${pr.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.currentSlide === 6) {
+        // SCREEN 7: Closing & Exit / Conversion
+        innerHtml = `
+          <div class="nb-card ${slide.bgClass} rounded-2xl p-5 sm:p-7 animate-slide-in text-center">
+            <div class="inline-block font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider px-3 py-0.5 rounded-lg bg-ink text-limePop mb-3">
+              ${slide.tag}
+            </div>
+
+            <h2 class="font-display font-bold text-2xl sm:text-4xl tracking-tight leading-[1.12] max-w-2xl mx-auto mb-3">
+              ${slide.headline}
+            </h2>
+
+            <p class="text-xs sm:text-sm text-neutral-800 max-w-xl mx-auto leading-relaxed mb-4">
+              ${slide.subheadline}
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 max-w-xl mx-auto mb-4">
+              <button onclick="setViewMode('full')" class="nb-btn w-full sm:w-auto flex-1 px-5 py-2.5 rounded-xl bg-ink text-limePop font-display font-bold text-sm flex items-center justify-center gap-2">
+                <span>${slide.ctaExplore}</span>
+                <span>↗</span>
+              </button>
+
+              <button onclick="goToSlide(0)" class="nb-btn w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white text-ink font-display font-bold text-sm flex items-center justify-center gap-2">
+                <span>${slide.ctaRewind}</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t-2 border-ink/15">
+              <button onclick="openCvModal()" class="nb-btn px-3.5 py-1.5 rounded-xl bg-white text-ink font-semibold text-xs">
+                📄 ${slide.ctaDownload}
+              </button>
+              <a href="https://wa.me/6285163213875?text=${encodeURIComponent(langData.ui.waMessage)}" target="_blank" rel="noopener noreferrer" class="nb-btn px-3.5 py-1.5 rounded-xl bg-white text-ink font-semibold text-xs">
+                💬 ${slide.ctaWhatsapp}
+              </a>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = innerHtml;
+      container.scrollTop = 0;
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. RENDER FULL PORTFOLIO VIEW (SCROLLABLE COMPLETE WEB + ALL GALLERIES)
+    // -----------------------------------------------------------------------
+    function renderFullPortfolio() {
+      const langData = CONTENT[state.lang];
+      const isId = state.lang === 'id';
+      const container = document.getElementById('full-portfolio-container');
+
+      container.innerHTML = `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
+
+          <!-- FULL PORTFOLIO HERO -->
+          <div class="nb-card bg-white rounded-2xl p-6 sm:p-10">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span class="px-3 py-1 rounded-lg bg-limePop border-2 border-ink font-display font-bold text-xs sm:text-sm">
+                Strategic & Operational Thinker + Data Analyst
+              </span>
+              <button onclick="setViewMode('wrapped')" class="nb-btn px-3.5 py-1.5 rounded-lg bg-ink text-limePop font-mono text-xs font-bold">
+                ${langData.ui.btnToWrapped}
+              </button>
+            </div>
+
+            <h1 class="font-display font-bold text-3xl sm:text-5xl tracking-tight mb-4">
+              Quinasa Rama Herlanlam
+            </h1>
+
+            <p class="text-sm sm:text-lg text-neutral-700 leading-relaxed max-w-3xl mb-6">
+              ${langData.slides[0].summary}
+            </p>
+
+            <div class="flex flex-wrap gap-3 mb-8">
+              <button onclick="openCvModal()" class="nb-btn px-5 py-3 rounded-xl bg-limePop text-ink font-display font-bold text-sm">
+                ↓ ${langData.ui.quickCv} (ID / EN)
+              </button>
+              <a href="https://wa.me/6285163213875?text=${encodeURIComponent(langData.ui.waMessage)}" target="_blank" rel="noopener noreferrer" class="nb-btn px-5 py-3 rounded-xl bg-ink text-white font-display font-bold text-sm">
+                WhatsApp (+62 851-6321-3875) ↗
+              </a>
+              <button onclick="copyEmailAction()" class="nb-btn px-5 py-3 rounded-xl bg-white text-ink font-display font-bold text-sm">
+                quinasarama@gmail.com (Copy)
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${langData.slides[0].stats.map(st => `
+                <div class="nb-card-sm bg-paper rounded-xl p-4">
+                  <div class="font-display font-bold text-xl sm:text-2xl">${st.value}</div>
+                  <div class="text-xs text-neutral-600 mt-1">${st.label}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- DATA & BI SHOWCASE (ALL 5 PROJECTS + SCREENSHOT SLOTS) -->
+          <div id="fp-projects">
+            <div class="flex flex-wrap items-end justify-between gap-2 mb-5">
+              <div>
+                <span class="font-mono text-xs font-bold uppercase px-2.5 py-1 rounded bg-skyPop border border-ink">
+                  ${isId ? 'PORTFOLIO KARYA DATA & BI' : 'DATA WAREHOUSE & EXCEL BI SHOWCASE'}
+                </span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl mt-2">
+                  ${isId ? '5 Sistem Operasional, BI & Enterprise Data Warehouse' : '5 Operational, BI & Enterprise Data Warehouse Systems'}
+                </h2>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${langData.showcaseProjects.map((proj, idx) => {
+                const isFeaturedWide = idx === langData.showcaseProjects.length - 1;
+                if (isFeaturedWide) {
+                  return `
+                    <article class="nb-card bg-white rounded-2xl p-5 sm:p-6 md:col-span-2 flex flex-col justify-between gap-4">
+                      <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                          <h3 class="font-display font-bold text-lg sm:text-xl">${proj.title}</h3>
+                          <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded bg-limePop border border-ink">SQL SERVER • MEDALLION DWH</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center mb-3">
+                          <div>
+                            ${renderProjectVisualMockup(proj.previewType, false)}
+                          </div>
+                          <div class="space-y-2 text-xs sm:text-sm text-neutral-800">
+                            <p><span class="font-mono text-[11px] font-bold bg-coralPop px-1.5 py-0.5 rounded border border-ink/40">PROBLEM</span> ${proj.problem}</p>
+                            <p><span class="font-mono text-[11px] font-bold bg-skyPop px-1.5 py-0.5 rounded border border-ink/40">SOLUTION</span> ${proj.solution}</p>
+                            <p><span class="font-mono text-[11px] font-bold bg-limePop px-1.5 py-0.5 rounded border border-ink/40">IMPACT</span> ${proj.impact}</p>
+                          </div>
+                        </div>
+
+                        <!-- 6-Slot Screenshot Documentation Strip (DW1.png .. DW6.png) -->
+                        ${renderMediaPlaceholderStrip(proj.mediaKey, { compact: false })}
+                      </div>
+                    </article>
+                  `;
+                }
+                return `
+                  <article class="nb-card bg-white rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+                    <div>
+                      <h3 class="font-display font-bold text-lg sm:text-xl mb-3">${proj.title}</h3>
+                      <div class="mb-3">
+                        ${renderProjectVisualMockup(proj.previewType, false)}
+                      </div>
+                      <div class="space-y-2 text-xs sm:text-sm text-neutral-800">
+                        <p><span class="font-mono text-[11px] font-bold bg-coralPop px-1.5 py-0.5 rounded border border-ink/40">PROBLEM</span> ${proj.problem}</p>
+                        <p><span class="font-mono text-[11px] font-bold bg-skyPop px-1.5 py-0.5 rounded border border-ink/40">SOLUTION</span> ${proj.solution}</p>
+                        <p><span class="font-mono text-[11px] font-bold bg-limePop px-1.5 py-0.5 rounded border border-ink/40">IMPACT</span> ${proj.impact}</p>
+                      </div>
+
+                      <!-- Adaptive Screenshot Documentation Strip (3 slots for Project A, 5 slots for B/C/D) -->
+                      ${renderMediaPlaceholderStrip(proj.mediaKey, { compact: false })}
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- EXPERIENCE TIMELINE (ACCELIST: 2 SLOTS & MRT JAKARTA: 4 SLOTS) -->
+          <div id="fp-experience" class="space-y-5">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase px-2.5 py-1 rounded bg-amberPop border border-ink">
+                ${isId ? 'REKAM JEJAK PROFESIONAL' : 'PROFESSIONAL EXPERIENCE'}
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl mt-2">
+                ${isId ? 'Pengalaman Kerja & Magang' : 'Work & Internship Experience'}
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${[langData.slides[1], langData.slides[2]].map(exp => `
+                <div class="nb-card ${exp.bgClass} rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+                  <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span class="font-mono text-xs font-bold bg-white border border-ink px-2.5 py-0.5 rounded">${exp.period}</span>
+                      <span class="font-mono text-xs font-bold bg-ink text-limePop px-2.5 py-0.5 rounded">${exp.heroStat}</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl">${exp.company}</h3>
+                    <p class="font-semibold text-sm text-neutral-800 mb-4">${exp.role}</p>
+                    <ul class="space-y-2.5">
+                      ${exp.highlights.map(h => `
+                        <li class="nb-card-sm bg-white rounded-xl p-3 text-xs sm:text-sm">
+                          <strong class="font-display block mb-0.5">${h.title}</strong>
+                          <span class="text-neutral-700">${h.desc}</span>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+
+                  <!-- Adaptive Photo Documentation Strip (Accelist1..2 / MRT1..4) -->
+                  ${renderMediaPlaceholderStrip(exp.mediaKey, { compact: false })}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- SKILLS MATRIX -->
+          <div id="fp-skills" class="nb-card bg-white rounded-2xl p-6 sm:p-8">
+            <span class="font-mono text-xs font-bold uppercase px-2.5 py-1 rounded bg-lavenderPop border border-ink">
+              TECHNICAL & OPERATIONAL STACK
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl mt-2 mb-5">
+              ${isId ? 'Kompetensi Teknis & Manajemen Operasional' : 'Technical & Operational Competencies'}
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="nb-card-sm bg-paper rounded-xl p-4">
+                <h3 class="font-display font-bold text-sm mb-2">Data Analysis & Excel BI</h3>
+                <p class="text-xs text-neutral-700 leading-relaxed">Microsoft Excel (Power Query, XLOOKUP, Pivot Tables, Gantt Chart, Budget & Cost Control), Python (Pandas, NumPy, Scikit-learn), SQL, R</p>
+              </div>
+              <div class="nb-card-sm bg-paper rounded-xl p-4">
+                <h3 class="font-display font-bold text-sm mb-2">Data Visualization</h3>
+                <p class="text-xs text-neutral-700 leading-relaxed">Power BI, Looker Studio, Tableau, Executive KPI & Pipeline Reporting</p>
+              </div>
+              <div class="nb-card-sm bg-paper rounded-xl p-4">
+                <h3 class="font-display font-bold text-sm mb-2">Data Engineering & Automation</h3>
+                <p class="text-xs text-neutral-700 leading-relaxed">SQL Server (Medallion & Star Schema DWH), PostgreSQL, Apache Airflow, ETL/ELT, ERP (Odoo), Workflow Automation (n8n), Kotlin (Android)</p>
+              </div>
+              <div class="nb-card-sm bg-paper rounded-xl p-4">
+                <h3 class="font-display font-bold text-sm mb-2">Sales Ops & Governance</h3>
+                <p class="text-xs text-neutral-700 leading-relaxed">B2B Pipeline Management, Man-Hours & Cost Estimation, Quotation, SoW, BAN, Agreement, PO, BAST, NDA, Invoicing</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- EDUCATION, PKM-KC & CERTIFICATIONS (+ 5 PHOTO SLOTS PKM1..5) -->
+          <div class="nb-card bg-lavenderPop rounded-2xl p-6 sm:p-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+              <div class="md:col-span-7">
+                <span class="font-mono text-xs font-bold uppercase px-2.5 py-1 rounded bg-white border border-ink">
+                  ${isId ? 'PENDIDIKAN & RISET' : 'EDUCATION & RESEARCH'}
+                </span>
+                <h3 class="font-display font-bold text-2xl mt-2">Universitas Negeri Jakarta (2022 – 2026)</h3>
+                <p class="font-semibold text-sm mt-1">
+                  ${isId ? 'S1 Bisnis Digital • IPK 3.86 / 4.00' : "Bachelor's Degree in Digital Business • GPA 3.86 / 4.00"}
+                </p>
+                <p class="text-xs sm:text-sm text-neutral-800 mt-3 leading-relaxed">
+                  <strong>PKM-KC Kemendikbudristek 2023 (Top 12% of 42,000+ proposals):</strong>
+                  ${isId
+                    ? 'Memimpin pengembangan MVP berbasis IoT terintegrasi aplikasi Android Kotlin secara end-to-end dengan Design Thinking & Figma.'
+                    : 'Led end-to-end development of an IoT MVP and Kotlin-based Android app using Design Thinking & Figma UI/UX prototyping.'}
+                </p>
+                <p class="text-xs sm:text-sm text-neutral-800 mt-2 leading-relaxed">
+                  <strong>Thesis:</strong> “The Impact of Digital Transformation on Financial Performance through Operational Efficiency in Banking for the Period 2015–2024”.
+                </p>
+              </div>
+
+              <div class="md:col-span-5 nb-card-sm bg-white rounded-xl p-4">
+                <h4 class="font-display font-bold text-base mb-2.5">
+                  ${isId ? 'Sertifikasi & Bahasa' : 'Certifications & Languages'}
+                </h4>
+                <ul class="space-y-1.5 text-xs sm:text-sm text-neutral-800 mb-3">
+                  <li>✓ Associate Data Scientist (BNSP)</li>
+                  <li>✓ Fast Track Data Analytics (Digital Skola)</li>
+                  <li>✓ Data Scientist Path (Dicoding Indonesia)</li>
+                </ul>
+                <div class="pt-2.5 border-t border-ink/15 text-xs font-mono">
+                  Indonesian (Native) • English (TOEFL ITP: 517) • Japanese (Basic)
+                </div>
+              </div>
+            </div>
+
+            <!-- 5-Slot Photo Documentation Strip (PKM1.jpg .. PKM5.png) -->
+            ${renderMediaPlaceholderStrip('pkm', { compact: false })}
+          </div>
+
+          <!-- FOOTER CTA -->
+          <footer class="nb-card bg-ink text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-limePop">Quinasa Rama Herlanlam</h3>
+              <p class="text-xs sm:text-sm text-neutral-300 mt-1">Cibitung • +62 851-6321-3875 • quinasarama@gmail.com</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="setViewMode('wrapped'); goToSlide(0);" class="nb-btn px-4 py-2.5 rounded-xl bg-limePop text-ink font-display font-bold text-xs sm:text-sm">
+                ${langData.ui.btnToWrapped}
+              </button>
+              <button onclick="openCvModal()" class="nb-btn px-4 py-2.5 rounded-xl bg-white text-ink font-display font-bold text-xs sm:text-sm">
+                ↓ ${langData.ui.quickCv}
+              </button>
+            </div>
+          </footer>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. INTERACTION CONTROLLERS (NAVIGATION, LANGUAGE, SWIPE, LIGHTBOX)
+    // -----------------------------------------------------------------------
+    function updateUiTexts() {
+      const ui = CONTENT[state.lang].ui;
+
+      // Language toggle buttons
+      const btnId = document.getElementById('btn-lang-id');
+      const btnEn = document.getElementById('btn-lang-en');
+      if (state.lang === 'id') {
+        btnId.className = 'px-2.5 py-1 text-xs font-mono font-bold transition-colors bg-ink text-white';
+        btnEn.className = 'px-2.5 py-1 text-xs font-mono font-bold transition-colors bg-white text-ink hover:bg-neutral-100';
+      } else {
+        btnEn.className = 'px-2.5 py-1 text-xs font-mono font-bold transition-colors bg-ink text-white';
+        btnId.className = 'px-2.5 py-1 text-xs font-mono font-bold transition-colors bg-white text-ink hover:bg-neutral-100';
+      }
+
+      // Header subtitle & view toggle button
+      document.getElementById('header-mode-subtitle').textContent =
+        state.viewMode === 'wrapped' ? ui.modeWrapped : ui.modeFull;
+      document.getElementById('btn-toggle-view-icon').textContent =
+        state.viewMode === 'wrapped' ? '⊞' : '';
+      document.getElementById('btn-toggle-view-text').textContent =
+        state.viewMode === 'wrapped' ? ui.btnToFull : ui.btnToWrapped;
+
+      // Update WhatsApp pre-filled message link
+      const waLink = document.getElementById('quick-wa-link');
+      if (waLink) {
+        waLink.href = `https://wa.me/6285163213875?text=${encodeURIComponent(ui.waMessage)}`;
+      }
+
+      // Update static data-i18n labels
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (ui[key]) el.textContent = ui[key];
+      });
+    }
+
+    function setLanguage(lang) {
+      if (state.lang === lang) return;
+      state.lang = lang;
+      updateUiTexts();
+      renderCurrentSlide();
+      renderFullPortfolio();
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const guidedEl = document.getElementById('guided-mode-container');
+      const fullEl = document.getElementById('full-portfolio-container');
+      const progressWrapper = document.getElementById('wrapped-progress-wrapper');
+
+      if (mode === 'wrapped') {
+        document.body.className = 'bg-paper text-ink bg-dot-grid h-screen h-dvh overflow-hidden flex flex-col';
+        guidedEl.classList.remove('hidden');
+        progressWrapper.classList.remove('hidden');
+        fullEl.classList.add('hidden');
+        renderCurrentSlide();
+      } else {
+        document.body.className = 'bg-paper text-ink bg-dot-grid min-h-screen overflow-y-auto flex flex-col';
+        guidedEl.classList.add('hidden');
+        progressWrapper.classList.add('hidden');
+        fullEl.classList.remove('hidden');
+        renderFullPortfolio();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      updateUiTexts();
+    }
+
+    function toggleViewMode() {
+      setViewMode(state.viewMode === 'wrapped' ? 'full' : 'wrapped');
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= TOTAL_SLIDES) return;
+      if (state.viewMode !== 'wrapped') {
+        setViewMode('wrapped');
+      }
+      state.currentSlide = index;
+      renderCurrentSlide();
+    }
+
+    function nextSlide() {
+      if (state.currentSlide < TOTAL_SLIDES - 1) {
+        state.currentSlide++;
+        renderCurrentSlide();
+      } else {
+        // On Screen 7, Next transitions into Full Portfolio
+        setViewMode('full');
+      }
+    }
+
+    function prevSlide() {
+      if (state.currentSlide > 0) {
+        state.currentSlide--;
+        renderCurrentSlide();
+      }
+    }
+
+    function selectShowcaseProject(idx) {
+      state.activeShowcaseProject = idx;
+      renderCurrentSlide();
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. LIGHTBOX CONTROLLER FOR MEDIA PLACEHOLDERS
+    // -----------------------------------------------------------------------
+    function openMediaLightbox(groupKey, index) {
+      const gallery = MEDIA_GALLERIES[groupKey];
+      if (!gallery) return;
+
+      state.lightbox.groupKey = groupKey;
+      state.lightbox.index = index;
+      updateMediaLightboxContent();
+      document.getElementById('media-lightbox').classList.remove('hidden');
+    }
+
+    function updateMediaLightboxContent() {
+      const { groupKey, index } = state.lightbox;
+      const gallery = MEDIA_GALLERIES[groupKey];
+      const filename = gallery.files[index];
+      const isId = state.lang === 'id';
+
+      document.getElementById('lightbox-category').textContent = isId ? gallery.titleId : gallery.titleEn;
+      document.getElementById('lightbox-title').textContent = filename;
+      document.getElementById('lightbox-counter').textContent = `Slot ${index + 1} / ${gallery.files.length}`;
+      document.getElementById('lightbox-placeholder-name').textContent = `./assets/${filename}`;
+      document.getElementById('lightbox-placeholder-help').innerHTML = isId
+        ? `Simpan file gambar dengan nama <strong>${filename}</strong> ke dalam folder <code>assets/</code> agar otomatis tampil di mode Wrapped maupun Full Web.`
+        : `Place an image file named <strong>${filename}</strong> inside the <code>assets/</code> folder to display it automatically in both Wrapped and Full Web modes.`;
+
+      const imgEl = document.getElementById('lightbox-img');
+      const emptyEl = document.getElementById('lightbox-empty-state');
+      imgEl.classList.remove('hidden');
+      emptyEl.classList.add('hidden');
+      imgEl.src = `./assets/${filename}`;
+      imgEl.alt = filename;
+    }
+
+    function stepMediaLightbox(delta) {
+      const gallery = MEDIA_GALLERIES[state.lightbox.groupKey];
+      if (!gallery) return;
+      const total = gallery.files.length;
+      state.lightbox.index = (state.lightbox.index + delta + total) % total;
+      updateMediaLightboxContent();
+    }
+
+    function closeMediaLightbox() {
+      document.getElementById('media-lightbox').classList.add('hidden');
+    }
+
+    function closeMediaLightboxOnBackdrop(event) {
+      if (event.target.id === 'media-lightbox') {
+        closeMediaLightbox();
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. CV MODAL & CLIPBOARD / TOAST HELPERS
+    // -----------------------------------------------------------------------
+    function openCvModal() {
+      document.getElementById('cv-modal').classList.remove('hidden');
+    }
+
+    function closeCvModal() {
+      document.getElementById('cv-modal').classList.add('hidden');
+    }
+
+    function closeCvModalOnBackdrop(event) {
+      if (event.target.id === 'cv-modal') {
+        closeCvModal();
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(message, showMailto = false) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      const mailtoEl = document.getElementById('toast-mailto');
+
+      msgEl.textContent = message;
+      if (showMailto) {
+        mailtoEl.classList.remove('hidden');
+      } else {
+        mailtoEl.classList.add('hidden');
+      }
+
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3600);
+    }
+
+    function copyEmailAction() {
+      const email = 'quinasarama@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        // Fallback handled by toast message
+      }
+      document.body.removeChild(tempInput);
+      showToast(CONTENT[state.lang].ui.emailCopiedToast, true);
+    }
+
+    function notifyDownload(filename) {
+      const msg = state.lang === 'id'
+        ? `Mengunduh ${filename}...`
+        : `Downloading ${filename}...`;
+      showToast(msg, false);
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. KEYBOARD & TOUCH SWIPE LISTENERS
+    // -----------------------------------------------------------------------
+    document.addEventListener('keydown', (e) => {
+      const lightboxOpen = !document.getElementById('media-lightbox').classList.contains('hidden');
+      const cvModalOpen = !document.getElementById('cv-modal').classList.contains('hidden');
+
+      if (e.key === 'Escape') {
+        closeCvModal();
+        closeMediaLightbox();
+        return;
+      }
+
+      if (lightboxOpen) {
+        if (e.key === 'ArrowRight') stepMediaLightbox(1);
+        else if (e.key === 'ArrowLeft') stepMediaLightbox(-1);
+        return;
+      }
+
+      if (state.viewMode === 'wrapped' && !cvModalOpen) {
+        if (e.key === 'ArrowRight') {
+          nextSlide();
+        } else if (e.key === 'ArrowLeft') {
+          prevSlide();
+        }
+      }
+    });
+
+    // Touch swipe support for mobile devices
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const swipeStage = document.getElementById('swipe-stage');
+
+    swipeStage.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeStage.addEventListener('touchend', (e) => {
+      const modalOpen = !document.getElementById('cv-modal').classList.contains('hidden') ||
+                        !document.getElementById('media-lightbox').classList.contains('hidden');
+      if (state.viewMode !== 'wrapped' || modalOpen) return;
+
+      const deltaX = e.changedTouches[0].screenX - touchStartX;
+      const deltaY = e.changedTouches[0].screenY - touchStartY;
+
+      // Trigger horizontal slide change only if horizontal swipe dominates vertical scroll
+      if (Math.abs(deltaX) > 55 && Math.abs(deltaX) > Math.abs(deltaY) * 1.3) {
+        if (deltaX < 0) {
+          nextSlide();
+        } else {
+          prevSlide();
+        }
+      }
+    }, { passive: true });
+
+    // -----------------------------------------------------------------------
+    // 11. INITIALIZE APPLICATION ON LOAD
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      updateUiTexts();
+      renderCurrentSlide();
+      renderFullPortfolio();
+    });
+  </script>
+</body>
+</html>
