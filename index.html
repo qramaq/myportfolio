@@ -391,13 +391,21 @@
   <!-- ===================================================================== -->
   <script>
     // -----------------------------------------------------------------------
+    // 0. EXTERNAL PROJECT LINKS (SESUAIKAN URL VERCEL JIKA BERBEDA)
+    // -----------------------------------------------------------------------
+    const EXTERNAL_LINKS = {
+      b2bPipelineLive: "https://b2b-it-data-pipeline.vercel.app",
+      b2bPipelineRepo: "https://github.com/qramaq/b2b-it-data-pipeline"
+    };
+
+    // -----------------------------------------------------------------------
     // 1. STATE MANAGEMENT
     // -----------------------------------------------------------------------
     const state = {
-      lang: 'id',             // 'id' | 'en'
-      viewMode: 'wrapped',    // 'wrapped' | 'full'
-      currentSlide: 0,        // 0 to 6 (7 slides total)
-      activeShowcaseProject: 0,  // 0 to 4 (5 showcase projects)
+      lang: 'id',                // 'id' | 'en'
+      viewMode: 'wrapped',       // 'wrapped' | 'full'
+      currentSlide: 0,           // 0 to 6 (7 slides total)
+      activeShowcaseProject: 5,  // Default to newest featured project (06. Self-Auditing B2B IT) or 0
       lightbox: {
         groupKey: 'accelist',
         index: 0
@@ -495,6 +503,18 @@
           "DW4.png",
           "DW5.png",
           "DW6.png"
+        ]
+      },
+      projectF: {
+        titleId: "Screenshot 06. Self-Auditing B2B IT Data Pipeline",
+        titleEn: "Screenshots 06. Self-Auditing B2B IT Data Pipeline",
+        files: [
+          "P&L1.jpeg",
+          "P&L2.jpeg",
+          "BAST1.jpeg",
+          "BAST2.jpeg",
+          "INSP1.jpeg",
+          "AUDT1.jpeg"
         ]
       }
     };
@@ -600,7 +620,7 @@
               { value: "3.86 / 4.00", label: "IPK Bisnis Digital UNJ" },
               { value: "92% Win Rate", label: "23 Win dari 25+ Proyek B2B" },
               { value: "-75% Waktu", label: "Otomatisasi 2.000+ Item RFID" },
-              { value: "5 Sistem BI", label: "Excel Ops & SQL Data Warehouse" }
+              { value: "6 Sistem BI", label: "Excel Ops, SQL DWH & Python Pipeline" }
             ]
           },
           // SCREEN 2: Work Experience — PT Accelist Lentera Indonesia
@@ -686,14 +706,14 @@
               "Data Scientist Path (Dicoding Indonesia)"
             ]
           },
-          // SCREEN 5: Showcase Karya — 5 Systems (4 Excel BI & Ops + 1 Enterprise SQL DWH)
+          // SCREEN 5: Showcase Karya — 6 Systems (4 Excel BI & Ops + 1 SQL DWH + 1 Python/DuckDB Pipeline)
           {
             id: "05",
             tag: "05 / SHOWCASE KARYA • DATA & BI SYSTEMS",
             bgClass: "bg-skyPop",
             accentClass: "bg-white",
-            badgeText: "Excel BI & SQL Server",
-            title: "5 Sistem Operasional, BI & Data Warehouse",
+            badgeText: "Python, DuckDB & SQL BI",
+            title: "6 Sistem Operasional, BI & Data Engineering",
             subtitle: "Klik tiap proyek untuk melihat pratinjau visual sistem, screenshot dokumentasi, dan dampaknya:"
           },
           // SCREEN 6: Culture of Work — 3 Execution Principles
@@ -781,6 +801,17 @@
             solution: "Merancang automated data warehouse yang mengintegrasikan seluruh data dari berbagai sumber (CRM/ERP) menggunakan Medallion Architecture (Bronze, Silver, Gold layers) di SQL Server serta struktur Star Schema melalui automated ETL pipelines.",
             impact: "Waktu pemrosesan dan ekstraksi pelaporan berkurang drastis sehingga laporan dilakukan secara real-time, sekaligus mengungkap strategic insight bahwa satu kategori produk mendorong >90% total revenue untuk panduan strategi penjualan.",
             previewType: "dwh"
+          },
+          {
+            shortTitle: "06. Self-Auditing B2B IT",
+            title: "Self-Auditing B2B IT Revenue & Operations Pipeline (Python & DuckDB)",
+            mediaKey: "projectF",
+            liveUrl: EXTERNAL_LINKS.b2bPipelineLive,
+            repoUrl: EXTERNAL_LINKS.b2bPipelineRepo,
+            problem: "Data pipeline penjualan CRM (500 deals) dan penagihan ERP/BAST (450+ invoices) pada bisnis IT System Integrator sering tidak sinkron, memicu kebocoran tagihan, erosi margin akibat man-days overrun, serta risiko halusinasi angka saat pelaporan.",
+            solution: "Membangun local data lakehouse dan Executive Control Tower menggunakan Python, DuckDB, dan FastAPI dengan arsitektur Medallion (Bronze, Silver Zero-Loss Quarantine, Gold), pelacakan historis SCD Type 2, semantic layer terpusat (metrics.yaml), dan SQL Verification Guardrail.",
+            impact: "Mengungkap Rp 423,06B recognized revenue, mengisolasi Rp 73,77B tagihan tertahan di BAST pending, memvalidasi 66/66 metrik SQL secara otomatis (VERIFICATION_STATUS: PASSED), dan mengirim 22 alert terdeduplikasi ke Slack melalui circuit breaker.",
+            previewType: "b2b_audit"
           }
         ]
       },
@@ -820,7 +851,7 @@
               { value: "3.86 / 4.00", label: "GPA • Digital Business UNJ" },
               { value: "92% Win Rate", label: "23 Wins of 25+ B2B Projects" },
               { value: "-75% Time", label: "Automated 2,000+ RFID Items" },
-              { value: "5 BI Systems", label: "Excel Ops & SQL Data Warehouse" }
+              { value: "6 BI Systems", label: "Excel Ops, SQL DWH & Python Pipeline" }
             ]
           },
           // SCREEN 2
@@ -912,8 +943,8 @@
             tag: "05 / WORK SHOWCASE • DATA & BI SYSTEMS",
             bgClass: "bg-skyPop",
             accentClass: "bg-white",
-            badgeText: "Excel BI & SQL Server",
-            title: "5 Operational, BI & Data Warehouse Systems",
+            badgeText: "Python, DuckDB & SQL BI",
+            title: "6 Operational, BI & Data Engineering Systems",
             subtitle: "Switch between projects to inspect interactive system previews, project screenshots, and measurable impact:"
           },
           // SCREEN 6
@@ -1001,13 +1032,24 @@
             solution: "Architected an automated data warehouse consolidating multi-source CRM and ERP data in SQL Server using Medallion Architecture (Bronze, Silver, Gold layers) and Star Schema modeling via automated ETL pipelines.",
             impact: "Drastically reduced processing and extraction latency to enable real-time reporting, uncovering a strategic insight that a single product category drove >90% of total revenue to guide sales strategy.",
             previewType: "dwh"
+          },
+          {
+            shortTitle: "06. Self-Auditing B2B IT",
+            title: "Self-Auditing B2B IT Revenue & Operations Pipeline (Python & DuckDB)",
+            mediaKey: "projectF",
+            liveUrl: EXTERNAL_LINKS.b2bPipelineLive,
+            repoUrl: EXTERNAL_LINKS.b2bPipelineRepo,
+            problem: "Disconnected CRM deal pipelines (500 deals) and ERP/BAST billing records (450+ invoices) in B2B IT System Integrators caused unbilled revenue leakage, man-days margin erosion, and metric hallucination risks.",
+            solution: "Architected an end-to-end local data lakehouse and Executive Control Tower using Python, DuckDB, and FastAPI featuring Medallion layers (with zero-loss quarantine), SCD Type 2 historical tracking, a centralized YAML semantic layer, and a 66-point SQL Verification Guardrail.",
+            impact: "Surfaced Rp 423.06B in BAST-verified revenue, isolated Rp 73.77B trapped in pending BAST approvals, verified 66/66 SQL metrics (VERIFICATION_STATUS: PASSED), and routed 22 idempotent Slack alerts via circuit breaker.",
+            previewType: "b2b_audit"
           }
         ]
       }
     };
 
     // -----------------------------------------------------------------------
-    // 4. VISUAL WIREFRAME / SYSTEM MOCKUPS FOR THE 5 SHOWCASE PROJECTS
+    // 4. VISUAL WIREFRAME / SYSTEM MOCKUPS FOR THE 6 SHOWCASE PROJECTS
     // -----------------------------------------------------------------------
     function renderProjectVisualMockup(type, compact = false) {
       const pad = compact ? 'p-2' : 'p-3';
@@ -1163,6 +1205,44 @@
               <div class="bg-white border border-ink rounded-lg ${innerPad}">
                 <div class="text-[8px] sm:text-[9px] text-neutral-500">REVENUE DRIVER</div>
                 <div class="font-bold text-xs text-ink">1 Cat = &gt;90% Rev</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (type === 'b2b_audit') {
+        return `
+          <div class="bg-paper border-2 border-ink rounded-xl ${pad} font-mono text-[10px] sm:text-[11px]">
+            <div class="flex items-center justify-between border-b border-ink/20 pb-1 ${mbGap}">
+              <span class="font-bold text-ink">DUCKDB + FASTAPI // SELF-AUDITING PIPELINE</span>
+              <span class="px-1.5 py-0.5 rounded bg-limePop border border-ink text-[9px] font-bold">66/66 PASSED</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 ${mbGap}">
+              <div class="bg-white border border-ink rounded-lg ${innerPad}">
+                <div class="text-[8px] sm:text-[9px] text-neutral-500">VERIFIED REV</div>
+                <div class="font-bold text-xs text-ink">Rp 423.06B</div>
+                <div class="text-[8px] sm:text-[9px] text-emerald-700 font-bold">18.96% GM</div>
+              </div>
+              <div class="bg-amberPop/75 border border-ink rounded-lg ${innerPad}">
+                <div class="text-[8px] sm:text-[9px] text-neutral-700">BAST TRAPPED</div>
+                <div class="font-bold text-xs text-amber-900">Rp 73.77B</div>
+                <div class="text-[8px] sm:text-[9px] text-neutral-700">472 SCD2 Rows</div>
+              </div>
+              <div class="bg-coralPop/75 border border-ink rounded-lg ${innerPad}">
+                <div class="text-[8px] sm:text-[9px] text-neutral-700">QUARANTINE</div>
+                <div class="font-bold text-xs text-rose-900">56 Rows</div>
+                <div class="text-[8px] sm:text-[9px] text-neutral-700">Zero-Loss JSON</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <div class="bg-white border border-ink rounded-lg ${innerPad}">
+                <div class="text-[8px] sm:text-[9px] text-neutral-500">SQL GUARDRAIL</div>
+                <div class="font-bold text-xs text-emerald-700">Anti-Hallucination</div>
+              </div>
+              <div class="bg-white border border-ink rounded-lg ${innerPad}">
+                <div class="text-[8px] sm:text-[9px] text-neutral-500">ALERT DISPATCH</div>
+                <div class="font-bold text-xs text-ink">22 Slack Alerts</div>
               </div>
             </div>
           </div>
@@ -1362,7 +1442,7 @@
           </div>
         `;
       } else if (state.currentSlide === 3) {
-        // SCREEN 4: Education, Research & Certifications + 5 PKM-KC & Certificate Placeholders
+        // SCREEN 4: Education, Research & Certifications + PKM-KC & Certificate Placeholders
         innerHtml = `
           <div class="nb-card ${slide.bgClass} rounded-2xl p-3.5 sm:p-5 animate-slide-in">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -1406,14 +1486,31 @@
               `).join('')}
             </div>
 
-            <!-- 5-Slot Photo Documentation Strip (PKM1.jpg .. PKM5.png) -->
+            <!-- Photo Documentation Strip -->
             ${renderMediaPlaceholderStrip(slide.mediaKey, { compact: true })}
           </div>
         `;
       } else if (state.currentSlide === 4) {
-        // SCREEN 5: Showcase Karya — 5 Systems (4 Excel BI & Ops + 1 SQL Data Warehouse)
+        // SCREEN 5: Showcase Karya — 6 Systems
         const projects = langData.showcaseProjects;
         const activeProj = projects[state.activeShowcaseProject];
+
+        const externalLinksHtml = (activeProj.liveUrl || activeProj.repoUrl) ? `
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            ${activeProj.liveUrl ? `
+              <a href="${activeProj.liveUrl}" target="_blank" rel="noopener noreferrer" class="nb-btn px-2.5 py-1 rounded-lg bg-limePop text-ink font-mono text-[10px] font-bold inline-flex items-center gap-1">
+                <span>Live Control Tower</span>
+                <span>↗</span>
+              </a>
+            ` : ''}
+            ${activeProj.repoUrl ? `
+              <a href="${activeProj.repoUrl}" target="_blank" rel="noopener noreferrer" class="nb-btn px-2.5 py-1 rounded-lg bg-ink text-white font-mono text-[10px] font-bold inline-flex items-center gap-1">
+                <span>GitHub Repo</span>
+                <span>↗</span>
+              </a>
+            ` : ''}
+          </div>
+        ` : '';
 
         innerHtml = `
           <div class="nb-card ${slide.bgClass} rounded-2xl p-3.5 sm:p-5 animate-slide-in">
@@ -1429,14 +1526,14 @@
             <h2 class="font-display font-bold text-lg sm:text-2xl tracking-tight leading-tight">${slide.title}</h2>
             <p class="text-[11px] sm:text-xs text-neutral-700 mt-0.5 mb-2">${slide.subtitle}</p>
 
-            <!-- Interactive Project Tabs (5 Projects) -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 sm:gap-2 mb-2.5">
+            <!-- Interactive Project Tabs (6 Projects in Clean 3x2 Grid) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 sm:gap-2 mb-2.5">
               ${projects.map((p, idx) => {
                 const isSel = idx === state.activeShowcaseProject;
                 return `
                   <button
                     onclick="selectShowcaseProject(${idx})"
-                    class="nb-btn px-2 py-1.5 rounded-xl text-left font-display font-bold text-[11px] sm:text-xs leading-tight ${isSel ? 'bg-ink text-limePop' : 'bg-white text-ink hover:bg-limePop/50'}"
+                    class="nb-btn px-2.5 py-1.5 rounded-xl text-left font-display font-bold text-[11px] sm:text-xs leading-tight ${isSel ? 'bg-ink text-limePop' : 'bg-white text-ink hover:bg-limePop/50'}"
                   >
                     ${p.shortTitle}
                   </button>
@@ -1453,11 +1550,12 @@
                   <p><span class="font-mono text-[10px] font-bold bg-skyPop px-1.5 py-0.5 rounded border border-ink/40">SOLUTION</span> ${activeProj.solution}</p>
                   <p><span class="font-mono text-[10px] font-bold bg-limePop px-1.5 py-0.5 rounded border border-ink/40">IMPACT</span> ${activeProj.impact}</p>
                 </div>
+                ${externalLinksHtml}
               </div>
 
               <div class="lg:col-span-6">
                 ${renderProjectVisualMockup(activeProj.previewType, true)}
-                <!-- Adaptive Project Screenshot Strip (3 slots for A, 5 slots for B/C/D, 6 slots for E) -->
+                <!-- Adaptive Project Screenshot Strip -->
                 ${renderMediaPlaceholderStrip(activeProj.mediaKey, { compact: true })}
               </div>
             </div>
@@ -1586,29 +1684,50 @@
             </div>
           </div>
 
-          <!-- DATA & BI SHOWCASE (ALL 5 PROJECTS + SCREENSHOT SLOTS) -->
+          <!-- DATA & BI SHOWCASE (ALL 6 PROJECTS + SCREENSHOT SLOTS) -->
           <div id="fp-projects">
             <div class="flex flex-wrap items-end justify-between gap-2 mb-5">
               <div>
                 <span class="font-mono text-xs font-bold uppercase px-2.5 py-1 rounded bg-skyPop border border-ink">
-                  ${isId ? 'PORTFOLIO KARYA DATA & BI' : 'DATA WAREHOUSE & EXCEL BI SHOWCASE'}
+                  ${isId ? 'PORTFOLIO KARYA DATA & BI' : 'DATA ENGINEERING & BI SHOWCASE'}
                 </span>
                 <h2 class="font-display font-bold text-2xl sm:text-3xl mt-2">
-                  ${isId ? '5 Sistem Operasional, BI & Enterprise Data Warehouse' : '5 Operational, BI & Enterprise Data Warehouse Systems'}
+                  ${isId ? '6 Sistem Operasional, BI & Data Engineering' : '6 Operational, BI & Data Engineering Systems'}
                 </h2>
               </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               ${langData.showcaseProjects.map((proj, idx) => {
-                const isFeaturedWide = idx === langData.showcaseProjects.length - 1;
+                const isFeaturedWide = idx >= 4;
+                const badgeText = idx === 5
+                  ? 'PYTHON • DUCKDB • FASTAPI • AI GUARDRAIL'
+                  : 'SQL SERVER • MEDALLION DWH';
+
+                const linksFooter = (proj.liveUrl || proj.repoUrl) ? `
+                  <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                    ${proj.liveUrl ? `
+                      <a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="nb-btn px-3.5 py-1.5 rounded-xl bg-limePop text-ink font-display font-bold text-xs inline-flex items-center gap-1.5">
+                        <span>Live Control Tower</span>
+                        <span>↗</span>
+                      </a>
+                    ` : ''}
+                    ${proj.repoUrl ? `
+                      <a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="nb-btn px-3.5 py-1.5 rounded-xl bg-ink text-white font-display font-bold text-xs inline-flex items-center gap-1.5">
+                        <span>Source Code (GitHub)</span>
+                        <span>↗</span>
+                      </a>
+                    ` : ''}
+                  </div>
+                ` : '';
+
                 if (isFeaturedWide) {
                   return `
                     <article class="nb-card bg-white rounded-2xl p-5 sm:p-6 md:col-span-2 flex flex-col justify-between gap-4">
                       <div>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                           <h3 class="font-display font-bold text-lg sm:text-xl">${proj.title}</h3>
-                          <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded bg-limePop border border-ink">SQL SERVER • MEDALLION DWH</span>
+                          <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded bg-limePop border border-ink">${badgeText}</span>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center mb-3">
                           <div>
@@ -1618,10 +1737,11 @@
                             <p><span class="font-mono text-[11px] font-bold bg-coralPop px-1.5 py-0.5 rounded border border-ink/40">PROBLEM</span> ${proj.problem}</p>
                             <p><span class="font-mono text-[11px] font-bold bg-skyPop px-1.5 py-0.5 rounded border border-ink/40">SOLUTION</span> ${proj.solution}</p>
                             <p><span class="font-mono text-[11px] font-bold bg-limePop px-1.5 py-0.5 rounded border border-ink/40">IMPACT</span> ${proj.impact}</p>
+                            ${linksFooter}
                           </div>
                         </div>
 
-                        <!-- 6-Slot Screenshot Documentation Strip (DW1.png .. DW6.png) -->
+                        <!-- 6-Slot Screenshot Documentation Strip -->
                         ${renderMediaPlaceholderStrip(proj.mediaKey, { compact: false })}
                       </div>
                     </article>
@@ -1640,7 +1760,7 @@
                         <p><span class="font-mono text-[11px] font-bold bg-limePop px-1.5 py-0.5 rounded border border-ink/40">IMPACT</span> ${proj.impact}</p>
                       </div>
 
-                      <!-- Adaptive Screenshot Documentation Strip (3 slots for Project A, 5 slots for B/C/D) -->
+                      <!-- Adaptive Screenshot Documentation Strip -->
                       ${renderMediaPlaceholderStrip(proj.mediaKey, { compact: false })}
                     </div>
                   </article>
@@ -1707,7 +1827,7 @@
               </div>
               <div class="nb-card-sm bg-paper rounded-xl p-4">
                 <h3 class="font-display font-bold text-sm mb-2">Data Engineering & Automation</h3>
-                <p class="text-xs text-neutral-700 leading-relaxed">SQL Server (Medallion & Star Schema DWH), PostgreSQL, Apache Airflow, ETL/ELT, ERP (Odoo), Workflow Automation (n8n), Kotlin (Android)</p>
+                <p class="text-xs text-neutral-700 leading-relaxed">DuckDB, SQL Server (Medallion, SCD Type 2 & Star Schema DWH), PostgreSQL, FastAPI, Semantic Layer (YAML), Apache Airflow, ETL/ELT, ERP (Odoo), n8n, Kotlin (Android)</p>
               </div>
               <div class="nb-card-sm bg-paper rounded-xl p-4">
                 <h3 class="font-display font-bold text-sm mb-2">Sales Ops & Governance</h3>
@@ -1716,7 +1836,7 @@
             </div>
           </div>
 
-          <!-- EDUCATION, PKM-KC & CERTIFICATIONS (+ 5 PHOTO SLOTS PKM1..5) -->
+          <!-- EDUCATION, PKM-KC & CERTIFICATIONS -->
           <div class="nb-card bg-lavenderPop rounded-2xl p-6 sm:p-8">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
               <div class="md:col-span-7">
@@ -1753,7 +1873,7 @@
               </div>
             </div>
 
-            <!-- 5-Slot Photo Documentation Strip (PKM1.jpg .. PKM5.png) -->
+            <!-- Photo Documentation Strip -->
             ${renderMediaPlaceholderStrip('pkm', { compact: false })}
           </div>
 
